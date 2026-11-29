@@ -911,7 +911,7 @@ function widgetBody(id,p,own){
   if(id==="times") return p.times.length?`<div class="chips">${p.times.map(x=>`<span class="tag">${esc(tl(x))}</span>`).join("")}</div>`:`<p class="muted">${t("empty")}</p>`;
   if(id==="pc") return kv([[t("cpu"),pc.cpu],[t("gpu"),pc.gpu],[t("ram"),pc.ram],[t("monitor"),pc.monitor],[t("storage"),pc.storage]]);
   if(id==="gear") return kv([[t("device"),kit.device&&tl(kit.device)],[t("mouse"),kit.mouse],[t("keyboard"),kit.keyboard],[t("headset"),kit.headset],[t("mousepad"),kit.mousepad],[t("mic"),kit.mic]]);
-  if(id==="settings"){ const blocks = p.playing.filter(k=>GAMES[k]).map(k=>[k,gameSettings(p,k)]).filter(([k,v])=>SET_FIELDS[k].some(f=>v[f]));
+  if(id==="settings"){ const blocks = p.playing.filter(k=>GAMES[k]).map(k=>[k,gameSettings(p,k)]).filter(([k,v])=>(SET_FIELDS[k]||[]).some(f=>v[f]));
     return blocks.length ? blocks.map(([k,v])=>`<div><span class="tag ${GAMES[k].color}" style="font-weight:600;margin-bottom:6px">${GAMES[k].name}</span>${kv(SET_FIELDS[k].map(f=>[t(f),v[f]]))}</div>`).join("") : `<p class="muted">${t("empty")}</p>`; }
   if(id==="contact"){ const c = p.contacts; if(!c || (own && false)) return `<p class="muted">${t("cHidden")}</p>`; return kv([[t("discord"),c.discord],[t("line"),c.line],["Instagram",c.instagram&&"@"+c.instagram]]); }
   return "";
@@ -1819,7 +1819,7 @@ function editForm(d){
   if(d.what==="times") return [t("bTimes"),chipSet("times",TIMES,p.times)];
   if(d.what==="pc") return [t("bPc"),`<div class="row">${inp("e-cpu",t("cpu"),pc.cpu)}${inp("e-gpu",t("gpu"),pc.gpu)}${inp("e-ram",t("ram"),pc.ram,30)}${inp("e-monitor",t("monitor"),pc.monitor)}${inp("e-storage",t("storage"),pc.storage)}</div>`];
   if(d.what==="gear") return [t("bGear"),`<div class="row"><label class="f">${t("device")}${sel("e-device",DEVICES,kit.device,t("notSet"))}</label>${inp("e-mouse",t("mouse"),kit.mouse)}${inp("e-keyboard",t("keyboard"),kit.keyboard)}${inp("e-headset",t("headset"),kit.headset)}${inp("e-mousepad",t("mousepad"),kit.mousepad)}${inp("e-mic",t("mic"),kit.mic)}</div>`];
-  if(d.what==="settings"){ const list = p.playing.filter(k=>GAMES[k]); if(!list.length) return [t("bSettings"),`<p class="muted">${t("eGame")}</p>`];
+  if(d.what==="settings"){ const list = p.playing.filter(k=>GAMES[k] && SET_FIELDS[k]); if(!list.length) return [t("bSettings"),`<p class="muted">${t("eGame")}</p>`];
     const k = list.includes(d.game) ? d.game : (list.includes(p.main_game)?p.main_game:list[0]), v = gameSettings(p,k); d.game = k;
     const max = {dpi:10,sens:20,res:30,gfx:30,cross:120};
     return [t("bSettings"),`<div><p class="mono" style="margin-bottom:8px">${t("pickGame")}</p><div class="chips">${list.map(x=>`<button type="button" class="chip" data-act="set-game" data-val="${x}" aria-pressed="${x===k}">${GAMES[x].name}</button>`).join("")}</div></div>
