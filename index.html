@@ -624,6 +624,7 @@ pwBubble:["Pop me! 🔨","ขยำผมสิ! 🔨","来戳我！🔨","押�
 pwPick:["Which country are you popping for?","คุณจะขยำให้ประเทศไหน?","你为哪个国家而战？","どの国のために押す？"], pwSearch:["Search country","ค้นหาประเทศ","搜索国家","国を検索"], pwChange:["change","เปลี่ยน","更换","変更"], pwTap:["Tap anywhere to pop!","แตะตรงไหนก็ได้เพื่อขยำ!","点击任意位置压扁！","どこでもタップしてつぶそう！"], pwYou:["Your pops","คุณขยำไปแล้ว","你的次数","あなたの回数"],
 pwAs:["Your name shows on the board as {n}","ชื่อของคุณจะขึ้นบนกระดานเป็น {n}","你将以 {n} 显示在榜单上","ボードには {n} と表示されます"], pwGuest:["You're popping as Guest. Log in to show your name on the board.","ตอนนี้คุณขยำในชื่อ Guest เข้าสู่ระบบเพื่อให้ชื่อคุณขึ้นบนกระดาน","你正以访客身份参与，登录后可在榜单显示名字。","ゲストとして参加中です。ログインすると名前が表示されます。"],
 pwCountries:["Countries, live","อันดับประเทศ (สด)","国家排行（实时）","国別ランキング（ライブ）"], pwPlayers:["Top poppers","ผู้เล่นที่ขยำเยอะสุด","个人排行","トッププレイヤー"], pwFeed:["Popping right now","กำลังขยำอยู่ตอนนี้","正在戳","今押している人"], pwWorld:["{n} pops worldwide","รวมทั้งโลก {n} ครั้ง","全球共 {n} 次","世界合計 {n} 回"], pwNone:["No pops yet. Be the first!","ยังไม่มีใครขยำ เป็นคนแรกเลย!","还没有人，来当第一个！","まだ誰もいません。最初の1人に！"], pwYourRank:["Your country is #{r}","ประเทศของคุณอยู่อันดับ {r}","你的国家排名第 {r}","あなたの国は{r}位"], pwPlay:["Play now","เล่นเลย","立即参与","今すぐ遊ぶ"], pwSound:["Sound","เสียง","声音","サウンド"], pwGuestName:["Guest","Guest","访客","ゲスト"],
+cdPeople:["{n}/{s} players","{n}/{s} คน","{n}/{s}人","{n}/{s}人"], cdNeed:["{k} spots left","ขาดอีก {k} คน","还差 {k} 人","あと{k}人"], cdFull:["Full","เต็มแล้ว","已满","満員"], cdJoin:["Join the room →","กดเข้าห้องเลย →","加入房间 →","ルームに参加 →"], cdAnyRank:["Any rank","ทุกแรงค์","不限段位","ランク不問"],
 tPic:["Picture updated","อัปเดตรูปแล้ว","头像已更新","画像を更新しました"], tNotImg:["That file isn't an image","ไฟล์นี้ไม่ใช่รูปภาพ","该文件不是图片","画像ファイルではありません"], tFail:["Something went wrong. Try again.","เกิดข้อผิดพลาด ลองใหม่อีกครั้ง","出了点问题，请重试。","エラーが発生しました。もう一度お試しください。"], tAdded:["Added {n}","เพิ่ม {n} แล้ว","已添加 {n}","{n} を追加しました"]
 };
 const OPT = { // option labels: [th, zh, ja]
@@ -1269,6 +1270,7 @@ views.vroom = function(){
     ${S.me?`<p class="muted">${t("previewNote")}</p><div class="chips"><button class="btn coral" data-act="vroom" data-id="${r.id}">${t("join")}</button><button class="btn" data-act="room-share" data-id="${r.id}">🔗 ${t("shareRoom")}</button></div>`
       :`<p>${t("joinNeedAcc")}</p><div class="chips"><button class="btn coral" data-act="auth" data-tab="signup">${t("signup")}</button><button class="btn" data-act="auth" data-tab="login">${t("login")}</button></div>`}</div></div>`; }
   setTimeout(()=>{ const el = $("#rm-msgs"); if(el) el.scrollTop = el.scrollHeight; },0);
+  clearTimeout(roomCardSync.t); roomCardSync.t = setTimeout(()=>{ if(RC.member && RC.data && RC.data.id===r.id) roomCardSync(r); }, 1500);
   return `<div class="rm"><div class="card rm-head" id="rm-head">${roomParts.head()}</div>
     <div class="rm-body">
       <aside class="card rm-col" id="rm-voice">${roomParts.voice()}</aside>
@@ -2987,7 +2989,8 @@ document.addEventListener("click", async e => {
     x.w = allowed[(allowed.indexOf(x.w)+1)%allowed.length]; const w = el.closest(".widget"); w.classList.remove("w1","w2","w4"); w.classList.add("w"+x.w); saveProfile({layout:lay},true); }
   else if(a==="w-hide" || a==="w-show"){ const lay = layoutOf(S.me); lay.find(o=>o.id===d.wid).hide = a==="w-hide"; saveProfile({layout:lay},true); rerender(); }
   else if(a==="room-share"){ const r = (RC.data && RC.data.id===d.id) ? RC.data : S.vrooms.find(x=>x.id===d.id);
-    const url = location.origin+location.pathname+"#r-"+d.id, text = t("shareRoomTxt",{g:r?gameLabel(r):"",n:r?r.title:""});
+    const url = location.origin+"/r/"+d.id, text = t("shareRoomTxt",{g:r?gameLabel(r):"",n:r?r.title:""});
+    if(r) await Promise.race([roomCardSync(r), new Promise(ok=>setTimeout(ok,2500))]);
     if(navigator.share && matchMedia("(pointer:coarse)").matches){ try{ await navigator.share({title:"GameZone",text,url}); return; }catch(err){ if(err && err.name==="AbortError") return; } }
     try{ await navigator.clipboard.writeText(text+"\n"+url); toast(t("shareCopied")); }catch(_){ toast(url,9000); } }
   else if(a==="pw-set"){ lsSet("gz.popC",d.val); rerender(); }
@@ -3066,6 +3069,83 @@ document.addEventListener("keydown", e => {
   if(S.dialog && S.dialog.type==="viewer" && !S.dialog.form){ if(e.key==="ArrowRight") stepViewer(1); if(e.key==="ArrowLeft") stepViewer(-1); }
 });
 setInterval(()=>{ if(!document.hidden && !S.dialog && sb && (["home","rooms",...ROOM_GAMES].includes(route()) || (S.me && !RC.id))) loadVRooms(); },12000);
+
+
+/* ---------- room share card (the picture Facebook / LINE show for a room link) ---------- */
+function cardSig(r){ const m = membersOf(r); return JSON.stringify([r.title,r.mode,r.note,r.size,r.rank_min,r.rank_max,r.age_min,r.age_max,r.req_vibes,r.req_gender,r.need_roles,m.map(x=>[x.user_id,x.profiles&&x.profiles.avatar]),S.lang,2]); }
+async function roomCardSync(r){
+  if(!S.me || !r || !membersOf(r).some(m=>m.user_id===S.me.id)) return;
+  const sig = cardSig(r), key = "gz.card."+r.id; if(lsGet(key)===sig) return;
+  if(roomCardSync.busy===r.id) return roomCardSync.p; roomCardSync.busy = r.id;
+  roomCardSync.p = (async()=>{ try{ const blob = await roomCardBlob(r); if(!blob) return;
+      const { error } = await sb.storage.from("room-cards").upload(r.id+".png", blob, {upsert:true, contentType:"image/png", cacheControl:"60"});
+      if(!error) lsSet(key, sig); }catch(e){} finally{ roomCardSync.busy = null; } })();
+  return roomCardSync.p;
+}
+function cardImg(src,cors){ return new Promise(ok=>{ const i = new Image(); if(cors) i.crossOrigin = "anonymous"; i.onload = ()=>ok(i); i.onerror = ()=>ok(null); i.src = src; }); }
+function cardRR(x,X,Y,W,H,R){ x.beginPath(); x.moveTo(X+R,Y); x.arcTo(X+W,Y,X+W,Y+H,R); x.arcTo(X+W,Y+H,X,Y+H,R); x.arcTo(X,Y+H,X,Y,R); x.arcTo(X,Y,X+W,Y,R); x.closePath(); }
+function cardLines(x,text,maxW,maxLines){
+  let parts; try{ parts = [...new Intl.Segmenter(S.lang==="zh"?"zh":S.lang==="ja"?"ja":"th",{granularity:"word"}).segment(text)].map(s=>s.segment); }catch(e){ parts = [...text]; }
+  const lines = []; let cur = "";
+  for(const p of parts){ if(p==="\n"){ lines.push(cur); cur=""; continue; } const tryL = cur+p; if(x.measureText(tryL).width <= maxW || !cur){ cur = tryL; } else { lines.push(cur.trimEnd()); cur = p.trimStart(); } }
+  if(cur) lines.push(cur);
+  if(lines.length > maxLines){ let l = lines[maxLines-1]; while(l && x.measureText(l+"…").width > maxW) l = l.slice(0,-1); lines.length = maxLines; lines[maxLines-1] = l+"…"; }
+  return lines;
+}
+async function roomCardBlob(r){
+  const INK="#3B2F2F", CREAM="#F3EADB", CARD="#FBF6EC", CORAL="#EF7A5E", MUST="#E2B04A", MUTED="#7A6A62", TH="'IBM Plex Sans Thai','IBM Plex Sans',sans-serif", MONO="'IBM Plex Mono',monospace", BOW="'Bowlby One',sans-serif";
+  try{ await Promise.all([document.fonts.load("700 58px 'IBM Plex Sans Thai'"),document.fonts.load("400 28px 'IBM Plex Sans Thai'"),document.fonts.load("600 22px 'IBM Plex Mono'"),document.fonts.load("40px 'Bowlby One'")]); }catch(e){}
+  const W=1200, H=630, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+  x.fillStyle = CREAM; x.fillRect(0,0,W,H);
+  x.save(); x.strokeStyle = "rgba(59,47,47,0.045)"; x.lineWidth = 22; for(let i=-H;i<W+H;i+=44){ x.beginPath(); x.moveTo(i,0); x.lineTo(i+H,H); x.stroke(); } x.restore();
+  const cx=38, cy=34, cw=1112, ch=548, R=30, art=340;
+  x.fillStyle = INK; cardRR(x,cx+12,cy+12,cw,ch,R); x.fill();
+  x.fillStyle = CARD; cardRR(x,cx,cy,cw,ch,R); x.fill();
+  // game art strip on the right
+  const g = roomGame(r), gi = GAME_IMG[g];
+  const ax = cx+cw-art;
+  x.save(); cardRR(x,cx,cy,cw,ch,R); x.clip(); x.beginPath(); x.rect(ax,cy,art,ch); x.clip();
+  if(gi){ const im = await cardImg(gi[0]); if(im){ const sc = Math.max(art/im.width, ch/im.height), iw = im.width*sc, ih = im.height*sc, [px,py] = gi[1].split(" ").map(v=>parseFloat(v)/100);
+      x.drawImage(im, ax+(art-iw)*px, cy+(ch-ih)*py, iw, ih); } }
+  else { x.fillStyle = "#8DAA8B"; x.fillRect(ax,cy,art,ch); }
+  const gr = x.createLinearGradient(0,cy+ch*.45,0,cy+ch); gr.addColorStop(0,"rgba(43,34,36,0)"); gr.addColorStop(1,"rgba(43,34,36,.85)"); x.fillStyle = gr; x.fillRect(ax,cy,art,ch);
+  x.restore();
+  x.strokeStyle = INK; x.lineWidth = 4; x.beginPath(); x.moveTo(ax,cy); x.lineTo(ax,cy+ch); x.stroke();
+  x.font = `44px ${BOW}`; x.fillStyle = INK; x.fillText(gameLabel(r), ax+28+4, cy+ch-34+4); x.fillStyle = CREAM; x.fillText(gameLabel(r), ax+28, cy+ch-34);
+  x.lineWidth = 4; x.strokeStyle = INK; cardRR(x,cx,cy,cw,ch,R); x.stroke();
+  // left side
+  const L = cx+46, maxW = cw-art-92; let y = cy+62;
+  x.font = `600 21px ${MONO}`; x.fillStyle = MUTED; x.fillText(`${gameLabel(r)} · ${r.mode}`.toUpperCase().slice(0,48), L, y);
+  x.font = `32px ${BOW}`; const wmW = x.measureText("GameZone").width; x.fillStyle = INK; x.fillText("GameZone", L+maxW-wmW+3, y+3); x.fillStyle = CORAL; x.fillText("GameZone", L+maxW-wmW, y);
+  y += 26;
+  x.font = `700 56px ${TH}`; x.fillStyle = INK; const tl1 = cardLines(x, r.title||"", maxW, 2); tl1.forEach(l=>{ y += 66; x.fillText(l, L, y); });
+  if(r.note){ x.font = `400 27px ${TH}`; x.fillStyle = "#5B4E49"; cardLines(x, r.note.replace(/\s+/g," "), maxW, tl1.length>1?1:2).forEach(l=>{ y += 40; x.fillText(l, L, y); }); }
+  // requirement chips
+  const ranks = gRanks(g), chips = [];
+  (r.need_roles||[]).slice(0,3).forEach(v=>chips.push([tl(v),MUST]));
+  if(ranks.length) chips.push([(r.rank_min||r.rank_max) ? `${tl(r.rank_min||ranks[0])} – ${tl(r.rank_max||ranks[ranks.length-1])}` : t("cdAnyRank"), "#F3EADB"]);
+  chips.push([t("ageRange",{a:r.age_min,b:r.age_max}),"#F3EADB"]);
+  [...(r.req_gender||[]),...(r.req_vibes||[])].forEach(v=>chips.push([tl(v),"#F3EADB"]));
+  y += 30; x.font = `600 19px ${MONO}`; x.fillStyle = MUTED; x.fillText(t("whoCan"), L, y+18); y += 32;
+  x.font = `600 22px ${TH}`; let chx = L, row = 0;
+  for(const [label,bg] of chips){ const w = x.measureText(label).width+34;
+    if(chx+w > L+maxW){ row++; chx = L; y += 52; } if(row>1) break;
+    x.fillStyle = bg; cardRR(x,chx,y,w,42,21); x.fill(); x.lineWidth = 2.5; x.strokeStyle = INK; x.stroke(); x.fillStyle = INK; x.fillText(label, chx+17, y+29); chx += w+10; }
+  // members + call to action, pinned to the bottom
+  const m = membersOf(r), by = cy+ch-58, AV = 62;
+  for(let i=Math.min(m.length,5)-1;i>=0;i--){ const p = m[i].profiles||{}, ax2 = L+i*(AV-16), ay = by-AV/2;
+    let im = null; if(p.avatar && p.avatar.startsWith("preset:")) im = await cardImg("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(presetSVG(+p.avatar.slice(7)||0).replace("<svg",'<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"')));
+    else if(p.avatar) im = await cardImg(mediaURL(p.avatar), true);
+    x.save(); x.beginPath(); x.arc(ax2+AV/2, by, AV/2, 0, Math.PI*2); x.closePath(); x.fillStyle = "#345E8F"; x.fill(); x.clip(); if(im){ const s2 = Math.max(AV/im.width, AV/im.height); x.drawImage(im, ax2+(AV-im.width*s2)/2, ay+(AV-im.height*s2)/2, im.width*s2, im.height*s2); } x.restore();
+    x.lineWidth = 4; x.strokeStyle = INK; x.beginPath(); x.arc(ax2+AV/2, by, AV/2, 0, Math.PI*2); x.stroke(); }
+  const tx = L+Math.min(m.length,5)*(AV-16)+28, left = r.size-m.length;
+  x.font = `700 30px ${TH}`; x.fillStyle = INK; x.fillText(t("cdPeople",{n:m.length,s:r.size}), tx, by-2);
+  x.font = `400 21px ${TH}`; x.fillStyle = left>0?"#1f7a42":MUTED; x.fillText(left>0?t("cdNeed",{k:left}):t("cdFull"), tx, by+26);
+  x.font = `700 25px ${TH}`; const cta = t("cdJoin"), bw = x.measureText(cta).width+48, bx = L+maxW-bw, byy = by-29;
+  x.fillStyle = INK; cardRR(x,bx+6,byy+6,bw,58,18); x.fill(); x.fillStyle = CORAL; cardRR(x,bx,byy,bw,58,18); x.fill(); x.lineWidth = 3.5; x.strokeStyle = INK; x.stroke();
+  x.fillStyle = "#fff"; x.fillText(cta, bx+24, byy+38);
+  return await new Promise(ok=>{ try{ c.toBlob(b=>ok(b),"image/png"); }catch(e){ ok(null); } });
+}
 
 /* ---------- share links: come back to the room after signing up ---------- */
 function takeNext(){ const v = lsGet("gz.next")||""; lsSet("gz.next",""); const [id,ts] = v.split("|");
