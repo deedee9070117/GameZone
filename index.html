@@ -2989,7 +2989,7 @@ document.addEventListener("click", async e => {
     x.w = allowed[(allowed.indexOf(x.w)+1)%allowed.length]; const w = el.closest(".widget"); w.classList.remove("w1","w2","w4"); w.classList.add("w"+x.w); saveProfile({layout:lay},true); }
   else if(a==="w-hide" || a==="w-show"){ const lay = layoutOf(S.me); lay.find(o=>o.id===d.wid).hide = a==="w-hide"; saveProfile({layout:lay},true); rerender(); }
   else if(a==="room-share"){ const r = (RC.data && RC.data.id===d.id) ? RC.data : S.vrooms.find(x=>x.id===d.id);
-    const url = location.origin+"/r/"+d.id, text = t("shareRoomTxt",{g:r?gameLabel(r):"",n:r?r.title:""});
+    const url = "https://go.joingamezone.com/r/"+d.id, text = t("shareRoomTxt",{g:r?gameLabel(r):"",n:r?r.title:""});
     if(r) await Promise.race([roomCardSync(r), new Promise(ok=>setTimeout(ok,2500))]);
     if(navigator.share && matchMedia("(pointer:coarse)").matches){ try{ await navigator.share({title:"GameZone",text,url}); return; }catch(err){ if(err && err.name==="AbortError") return; } }
     try{ await navigator.clipboard.writeText(text+"\n"+url); toast(t("shareCopied")); }catch(_){ toast(url,9000); } }
