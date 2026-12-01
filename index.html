@@ -388,6 +388,66 @@ button.dock:hover{background:var(--field)}
   .ph{gap:18px;padding-top:24px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* hire a buddy */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.ccard{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.cimgw{position:relative;display:block;width:100%;aspect-ratio:4/5;background:var(--paper);border:0;border-bottom:2px solid var(--ink);padding:0;overflow:hidden;cursor:pointer}
+.cimgw img{width:100%;height:100%;object-fit:cover;display:block}.cimgw .avw,.cimgw .av{margin:auto;position:absolute;inset:0}
+.cprice{position:absolute;left:10px;bottom:10px;background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:4px 12px;font-weight:800;font-size:16px;box-shadow:2px 2px 0 var(--ink)}
+.cprice small,.cbig small{font-weight:500;font-size:12px;color:var(--muted,#7a6f66)}
+.cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}.cbody p{margin:0;font-size:14px}
+.cname{display:flex;align-items:center;gap:8px}.cname b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stars{color:#c98a00;font-weight:700;font-size:14px;white-space:nowrap}
+.cstrip{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.cmini{flex:0 0 150px;scroll-snap-align:start;display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:0 0 10px;overflow:hidden;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.cmini img{width:100%;aspect-ratio:1;object-fit:cover;border-bottom:2px solid var(--ink)}.cmini b,.cmini span{padding:0 10px}.cmini span{font-size:13px;font-weight:700;color:var(--coral)}
+#lside-root .lside{position:fixed;top:16px;left:16px;bottom:16px;width:236px;z-index:30;background:var(--card);border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.lslist{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:0 -4px;padding:0 4px}
+.lsitem{display:flex;gap:10px;align-items:center;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:6px;cursor:pointer}
+.lsitem:hover{border-color:var(--ink)}.lsitem img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;border:2px solid var(--ink)}
+.lsitem>span{display:flex;flex-direction:column;min-width:0;font-size:13px}.lsitem>span>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lsprice{color:var(--coral);font-weight:800}
+@media (min-width:1500px){ body.lside{padding-left:260px} body.lside .home-comps{display:none} }
+.csvc{display:flex;flex-direction:column;gap:14px;margin:18px 0;border-width:3px;background:linear-gradient(180deg,#fff8ea,var(--card))}
+.cbig{font-size:22px;font-weight:800}
+.cpics{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.cpic{position:relative;flex:0 0 auto;width:150px;aspect-ratio:4/5;border:2px solid var(--ink);border-radius:12px;overflow:hidden;padding:0;background:var(--paper);cursor:zoom-in}
+.cpic img{width:100%;height:100%;object-fit:cover;display:block}.cpics.sm .cpic{width:70px}
+.cpic .x{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);background:var(--card);font-weight:800;cursor:pointer}
+.cpic .tag{position:absolute;left:6px;bottom:6px}.cpic.add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;border-style:dashed;font-weight:700}.cpic.add span{font-size:34px;line-height:1}
+.csvc-info{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media (max-width:640px){.csvc-info{grid-template-columns:1fr}}
+.creviews{display:flex;flex-direction:column;gap:8px;margin-top:6px}.crev{display:flex;gap:8px;align-items:flex-start}.crev p{margin:2px 0 0;font-size:14px}
+.cform{display:flex;flex-direction:column;gap:16px;max-width:820px}.cform .card{display:flex;flex-direction:column;gap:10px}.cform h3{margin:0}
+.olist{display:flex;flex-direction:column;gap:10px;max-width:820px}
+.orow{display:flex;gap:12px;align-items:center;text-align:left;cursor:pointer;padding:12px 14px}.orow .ot{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.orow .ot>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oright{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.ost-requested,.ost-paid_claimed{background:#fff3c8}.ost-accepted{background:#ffe3d8}.ost-paid{background:#dff3e6}.ost-done{background:#e8e2f5}.ost-declined,.ost-cancelled{opacity:.7}
+.odwrap{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}@media (max-width:860px){.odwrap{grid-template-columns:1fr}.odside{position:static!important;order:-1}#od-msgs{max-height:70vh}}
+.odside{display:flex;flex-direction:column;gap:12px;position:sticky;top:16px}
+.odsum{display:grid;grid-template-columns:1fr 1fr;gap:10px}.odsum>div{display:flex;flex-direction:column;gap:2px}
+.odchat{min-height:520px;display:flex;flex-direction:column}#od-msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:14px;max-height:64vh}
+.osys{align-self:center;font-size:13px;color:var(--muted,#7a6f66);background:var(--paper);border:1px dashed var(--line);border-radius:999px;padding:4px 12px;text-align:center}
+.omsg{display:flex;gap:8px;align-items:flex-end;max-width:80%}.omsg.me{align-self:flex-end;flex-direction:row-reverse}
+.obub{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}.omsg.me .obub{background:#fff3c8;border-color:var(--ink)}
+.obub span{white-space:pre-wrap}.obub time{font-size:11px;color:var(--muted,#7a6f66);align-self:flex-end}
+.opay{align-self:center;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;max-width:320px;border-width:3px}
+.ppqr{width:220px;height:220px;background:#fff;border-radius:10px;padding:4px}.ppqr svg{width:100%;height:100%}
+.rstars{display:flex;gap:4px}.rs{font-size:28px;line-height:1;background:none;border:0;color:#d9cfc2;cursor:pointer;padding:0 2px}.rs.on{color:#e2a000}
+.odrate{display:flex;flex-direction:column;gap:8px}
+.cadm{display:flex;flex-direction:column;gap:8px}.cadm.pend{border-color:var(--coral);border-width:3px}
+/* chat pictures + daily login */
+.cimg{display:block;padding:0;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--paper);margin:4px 0;max-width:min(320px,100%);cursor:zoom-in}
+.cimg img{display:block;width:100%;max-height:320px;object-fit:cover}
+.msg .b span{white-space:pre-wrap}
+.chat-form [data-act="chat-img"]{padding:0 12px;font-size:20px}
+.dialog.imgview{max-width:min(92vw,1000px);padding:14px}.dialog.imgview img{display:block;max-width:100%;max-height:78vh;margin:0 auto;border-radius:10px}
+.lg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 6px}
+.lg-day{position:relative;border:2px solid var(--line);border-radius:14px;background:var(--paper);padding:12px 12px 10px;display:flex;flex-direction:column;gap:4px;min-height:92px}
+.lg-day b{font-family:var(--font-display);font-weight:400;font-size:28px;line-height:1}
+.lg-day .lg-ico{position:absolute;right:10px;top:8px;font-family:var(--font-mono,monospace);font-size:12px;font-weight:700;color:var(--muted,#7a6f66)}
+.lg-day.done{background:#e3efdf;border-color:#8DAA8B}.lg-day.done .lg-ico{color:#1f7a42;font-size:18px}
+.lg-day.today{border:3px solid var(--ink);background:var(--mustard);box-shadow:3px 3px 0 var(--ink);animation:pwPop 2.2s ease-in-out infinite}
+.lg-day.big{grid-column:span 1;background:linear-gradient(135deg,#ffe3d8,#fff3c8)}.lg-day.big.done{background:#e3efdf}
+@media (max-width:520px){.lg-grid{grid-template-columns:repeat(3,1fr)}}
 /* pop wingman */
 .pw-wrap{position:relative;display:grid}
 .pw-wrap>.tile{height:100%}
@@ -457,7 +517,7 @@ button.dock:hover{background:var(--field)}
 <input type="file" id="story-file" accept="image/*,video/mp4,video/webm,video/quicktime" hidden>
 <input type="file" id="av-file" accept="image/*" hidden>
 <div id="dock-root"></div>
-<div id="side-root"></div>
+<div id="side-root"></div><div id="lside-root"></div>
 <div id="audio-root" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -625,6 +685,10 @@ pwPick:["Which country are you popping for?","คุณจะขยำให้�
 pwAs:["Your name shows on the board as {n}","ชื่อของคุณจะขึ้นบนกระดานเป็น {n}","你将以 {n} 显示在榜单上","ボードには {n} と表示されます"], pwGuest:["You're popping as Guest. Log in to show your name on the board.","ตอนนี้คุณขยำในชื่อ Guest เข้าสู่ระบบเพื่อให้ชื่อคุณขึ้นบนกระดาน","你正以访客身份参与，登录后可在榜单显示名字。","ゲストとして参加中です。ログインすると名前が表示されます。"],
 pwCountries:["Countries, live","อันดับประเทศ (สด)","国家排行（实时）","国別ランキング（ライブ）"], pwPlayers:["Top poppers","ผู้เล่นที่ขยำเยอะสุด","个人排行","トッププレイヤー"], pwFeed:["Popping right now","กำลังขยำอยู่ตอนนี้","正在戳","今押している人"], pwWorld:["{n} pops worldwide","รวมทั้งโลก {n} ครั้ง","全球共 {n} 次","世界合計 {n} 回"], pwNone:["No pops yet. Be the first!","ยังไม่มีใครขยำ เป็นคนแรกเลย!","还没有人，来当第一个！","まだ誰もいません。最初の1人に！"], pwYourRank:["Your country is #{r}","ประเทศของคุณอยู่อันดับ {r}","你的国家排名第 {r}","あなたの国は{r}位"], pwPlay:["Play now","เล่นเลย","立即参与","今すぐ遊ぶ"], pwSound:["Sound","เสียง","声音","サウンド"], pwGuestName:["Guest","Guest","访客","ゲスト"],
 cdPeople:["{n}/{s} players","{n}/{s} คน","{n}/{s}人","{n}/{s}人"], cdNeed:["{k} spots left","ขาดอีก {k} คน","还差 {k} 人","あと{k}人"], cdFull:["Full","เต็มแล้ว","已满","満員"], cdJoin:["Join the room →","กดเข้าห้องเลย →","加入房间 →","ルームに参加 →"], cdAnyRank:["Any rank","ทุกแรงค์","不限段位","ランク不問"],
+lgTitle:["Daily login reward","รางวัลเข้าเว็บรายวัน","每日登录奖励","デイリーログインボーナス"], lgSub:["Log in every day for GZ Point. Day 1 gives 5, and each day adds 5 more up to 35 on day 7, then it starts again. Miss a day and you go back to day 1.","เข้าเว็บทุกวันรับ GZ Point วันแรกได้ 5 แต้ม เพิ่มขึ้นวันละ 5 จนถึงวันที่ 7 ได้ 35 แต้ม แล้วเริ่มรอบใหม่ ถ้าขาดวันไหนจะกลับไปเริ่มวันที่ 1","每天登录领取 GZ Point。第1天5分，每天多5分，第7天35分，然后重新开始。漏签一天将回到第1天。","毎日ログインでGZ Point。1日目5、毎日5ずつ増えて7日目に35、その後リセット。1日でも休むと1日目に戻ります。"],
+lgDay:["Day {n}","วันที่ {n}","第{n}天","{n}日目"], lgClaim:["Claim +{n} GZ Point","รับ +{n} GZ Point","领取 +{n} GZ Point","+{n} GZ Pointを受け取る"], lgGot:["+{n} GZ Point added 🎉","ได้รับ +{n} GZ Point แล้ว 🎉","已获得 +{n} GZ Point 🎉","+{n} GZ Pointを獲得 🎉"], lgDone:["Claimed today. Come back tomorrow for +{n}","วันนี้รับแล้ว พรุ่งนี้มารับ +{n} ต่อได้เลย","今天已领取，明天再来领 +{n}","今日は受け取り済み。明日は+{n}"], lgMenu:["Daily reward","รางวัลรายวัน","每日奖励","デイリー報酬"], lgLater:["Later","ไว้ทีหลัง","稍后","あとで"], lgCta:["You have a daily reward waiting","มีรางวัลรายวันรอให้รับอยู่","你有每日奖励待领取","受け取れるデイリー報酬があります"],
+chatImg:["Send a picture","ส่งรูป","发送图片","画像を送信"], chatImgBig:["That picture is too big (max 10 MB)","รูปใหญ่เกินไป (ไม่เกิน 10 MB)","图片太大（最大10MB）","画像が大きすぎます（10MBまで）"], chatSending:["Sending picture…","กำลังส่งรูป…","正在发送图片…","画像を送信中…"],
+hrNav:["Hire a buddy", "จ้างเพื่อนเล่น", "雇陪玩", "一緒に遊ぶ相手を雇う"], hrTitle:["Hire a gaming buddy", "จ้างเพื่อนเล่นเกม", "雇游戏陪玩", "ゲーム相手を雇う"], hrSub:["Players who offer to team up with you for a fee. Pick someone, agree on the time, pay by PromptPay in the order chat, then play.", "ผู้เล่นที่รับเล่นเกมเป็นเพื่อนคุณแบบมีค่าจ้าง เลือกคน นัดเวลา จ่ายผ่านพร้อมเพย์ในแชทงานจ้าง แล้วไปเล่นด้วยกันได้เลย", "提供付费陪玩的玩家。选择陪玩、约定时间，在订单聊天里用 PromptPay 付款，然后一起玩。", "有料で一緒に遊んでくれるプレイヤー。相手を選び、時間を決め、注文チャットでPromptPay払い、そして一緒にプレイ。"], hrJoin:["Offer your service", "สมัครรับจ้างเล่น", "申请成为陪玩", "サービスを出す"], hrMyOrders:["My hire orders", "งานจ้างของฉัน", "我的订单", "自分の依頼"], hrNone:["No one is offering yet. Be the first!", "ยังไม่มีผู้รับจ้าง มาเป็นคนแรกเลย!", "还没有陪玩，来当第一个吧！", "まだ誰もいません。最初の1人に！"], hrAdult:["Hiring is for players aged 18 and over.", "ระบบจ้างเล่นเปิดให้เฉพาะผู้ที่อายุ 18 ปีขึ้นไป", "陪玩服务仅限18岁及以上玩家。", "依頼機能は18歳以上のみ利用できます。"], hrAdultTag:["18+", "18+", "18+", "18+"], hrPerHour:["/ hour", "/ ชั่วโมง", "/ 小时", "/ 時間"], hrPerGame:["/ game", "/ เกม", "/ 局", "/ ゲーム"], hrUnitHour:["hour", "ชั่วโมง", "小时", "時間"], hrUnitGame:["game", "เกม", "局", "ゲーム"], hrDoneN:["{n} jobs done", "จ้างแล้ว {n} ครั้ง", "已完成 {n} 单", "{n}件完了"], hrNew:["New", "ใหม่", "新", "新着"], hrView:["View & hire", "ดูและจ้าง", "查看并雇用", "見て依頼"], hrHire:["Hire to play", "จ้างเล่น", "雇用", "依頼する"], hrSeeAll:["See all", "ดูทั้งหมด", "查看全部", "すべて見る"], hrSide:["Hire a gaming buddy", "จ้างเพื่อนเล่นเกม", "雇陪玩", "ゲーム相手を雇う"], hrService:["Gaming buddy service", "บริการรับจ้างเล่นเกม", "陪玩服务", "ゲーム相手サービス"], hrSchedule:["Available", "เวลาที่รับงาน", "可接单时间", "対応時間"], hrReviews:["Reviews", "รีวิว", "评价", "レビュー"], hrNoReviews:["No reviews yet", "ยังไม่มีรีวิว", "暂无评价", "まだレビューがありません"], hrPaused:["Paused", "พักรับงาน", "暂停接单", "休止中"], hrPending:["Waiting for admin review", "รอแอดมินตรวจ", "等待管理员审核", "管理者の確認待ち"], hrRejected:["Not approved", "ยังไม่ผ่าน", "未通过", "承認されませんでした"], hrApproved:["Live on the site", "แสดงบนเว็บแล้ว", "已上线", "公開中"], hrPause:["Pause taking jobs", "พักรับงานชั่วคราว", "暂停接单", "受付を休止"], hrResume:["Start taking jobs again", "กลับมารับงาน", "恢复接单", "受付を再開"], hrEdit:["Edit service", "แก้ไขบริการ", "编辑服务", "サービスを編集"], hfTitle:["Offer to play as a paid buddy", "สมัครเป็นผู้รับจ้างเล่นเกม", "申请成为付费陪玩", "有料ゲーム相手として登録"], hfSub:["Fill in your service and your contact details. An admin checks every application before it goes live.", "กรอกข้อมูลบริการและข้อมูลติดต่อ แอดมินจะตรวจทุกใบสมัครก่อนขึ้นแสดงบนเว็บ", "填写服务和联系信息。每份申请都会经管理员审核后上线。", "サービスと連絡先を入力してください。公開前に管理者が確認します。"], hfPrivate:["Private details (only admins see these)", "ข้อมูลส่วนตัว (เห็นเฉพาะแอดมิน)", "个人信息（仅管理员可见）", "個人情報（管理者のみ閲覧）"], hfFirst:["First name", "ชื่อจริง", "名", "名"], hfLast:["Last name", "นามสกุล", "姓", "姓"], hfPhone:["Phone", "เบอร์โทรศัพท์", "电话", "電話番号"], hfEmail:["Email", "อีเมล", "邮箱", "メール"], hfPP:["PromptPay (mobile number)", "พร้อมเพย์ (เบอร์มือถือ)", "PromptPay（手机号）", "PromptPay（携帯番号）"], hfPPHint:["Shown to a customer only inside an order you have accepted, so they can pay you.", "ผู้จ้างจะเห็นเฉพาะในแชทงานที่คุณตอบรับแล้ว เพื่อใช้โอนเงินให้คุณ", "仅在你接受的订单聊天中向客户显示，用于付款。", "承諾した依頼のチャット内でのみ、支払いのために表示されます。"], hfPublic:["Your service (shown on your profile)", "บริการของคุณ (แสดงบนโปรไฟล์)", "你的服务（显示在主页）", "サービス内容（プロフィールに表示）"], hfHeadline:["Headline", "คำโปรยสั้น ๆ", "标题", "キャッチコピー"], hfHeadPh:["e.g. Chill duo, Thai voice, Gold–Plat", "เช่น เล่นชิล คอลไทย ไต่แรงค์ Gold–Plat", "例：轻松双排，泰语语音", "例：まったりデュオ、タイ語VC"], hfGames:["Games you offer", "เกมที่รับเล่น", "提供的游戏", "対応ゲーム"], hfPrice:["Price (baht)", "ราคา (บาท)", "价格（泰铢）", "料金（バーツ）"], hfUnit:["Per", "คิดต่อ", "计价单位", "単位"], hfTimes:["Usual times", "ช่วงเวลาที่สะดวก", "常用时间", "主な時間帯"], hfSched:["Schedule details", "รายละเอียดเวลา", "时间说明", "時間の詳細"], hfSchedPh:["e.g. Mon–Fri 8 pm–midnight", "เช่น จ-ศ 2 ทุ่มถึงเที่ยงคืน", "例：周一至周五 20:00–24:00", "例：月〜金 20時〜24時"], hfAbout:["About your service", "คำอธิบายเพิ่มเติม", "服务介绍", "サービスの説明"], hfAboutPh:["What you play, your style, rules, anything a customer should know", "เล่นอะไรได้บ้าง สไตล์การเล่น เงื่อนไข หรือสิ่งที่ผู้จ้างควรรู้", "你玩什么、风格、规则，客户需要知道的事", "プレイ内容、スタイル、ルールなど"], hfPhotos:["Photos (1–4, the first is your cover)", "รูปภาพ (1–4 รูป รูปแรกเป็นรูปปก)", "照片（1–4张，第一张为封面）", "写真（1〜4枚、1枚目がカバー）"], hfAddPhoto:["Add photo", "เพิ่มรูป", "添加照片", "写真を追加"], hfAgree:["I am 18 or older. I offer gaming only: no adult content, no meeting in person, no taking payment outside what we agree in the order chat. GameZone does not hold or refund money; payments go straight between players.", "ฉันอายุ 18 ปีขึ้นไป รับเล่นเกมเท่านั้น ไม่มีเนื้อหาผู้ใหญ่ ไม่นัดเจอตัวจริง และไม่เรียกเก็บเงินนอกเหนือจากที่ตกลงในแชทงานจ้าง เข้าใจว่า GameZone ไม่ได้ถือเงินหรือคืนเงินให้ การโอนเงินเป็นเรื่องระหว่างผู้เล่นโดยตรง", "我已满18岁，只提供游戏陪玩：无成人内容、不线下见面、不在订单聊天约定之外收费。GameZone 不代收或退款，付款直接在玩家之间进行。", "18歳以上です。ゲームのみ提供し、成人向け内容・対面・注文チャットで合意した以外の請求はしません。GameZoneはお金を預からず返金もしません。"], hfSubmit:["Send application", "ส่งใบสมัคร", "提交申请", "申請する"], hfSave:["Save changes", "บันทึกการแก้ไข", "保存修改", "変更を保存"], hfReapprove:["Changing the headline, description or photos sends your service back for admin review.", "ถ้าแก้คำโปรย คำอธิบาย หรือรูป บริการจะกลับไปรอแอดมินตรวจอีกครั้ง", "修改标题、介绍或照片后需重新审核。", "キャッチコピー・説明・写真を変えると再審査になります。"], hfSent:["Application sent. We'll notify you after review", "ส่งใบสมัครแล้ว จะแจ้งเตือนเมื่อแอดมินตรวจเสร็จ", "已提交，审核后会通知你", "申請しました。確認後にお知らせします"], hfNeedLogin:["Create an account and finish your profile first", "สมัครสมาชิกและกรอกโปรไฟล์ให้ครบก่อน", "请先注册并完善资料", "先に登録してプロフィールを完成させてください"], hfReason:["Admin note: {r}", "หมายเหตุจากแอดมิน: {r}", "管理员备注：{r}", "管理者メモ：{r}"], heFill:["Fill in every required field", "กรอกข้อมูลที่จำเป็นให้ครบ", "请填写所有必填项", "必須項目を入力してください"], hePhone:["Check the phone number (10 digits)", "ตรวจเบอร์โทรอีกครั้ง (10 หลัก)", "请检查电话号码（10位）", "電話番号を確認してください（10桁）"], hePP:["PromptPay must be a 10-digit mobile number", "พร้อมเพย์ต้องเป็นเบอร์มือถือ 10 หลัก", "PromptPay 需为10位手机号", "PromptPayは10桁の携帯番号にしてください"], heEmail:["Check the email address", "ตรวจอีเมลอีกครั้ง", "请检查邮箱", "メールを確認してください"], hePhoto:["Add at least one photo", "เพิ่มรูปอย่างน้อย 1 รูป", "至少添加一张照片", "写真を1枚以上追加してください"], heAgree:["Tick the agreement to continue", "ติ๊กยอมรับเงื่อนไขก่อนส่ง", "请勾选同意条款", "同意にチェックしてください"], hePrice:["Price must be 10–100,000 baht", "ราคาต้องอยู่ระหว่าง 10–100,000 บาท", "价格需在10–100,000泰铢之间", "料金は10〜100,000バーツ"], heGame:["Pick at least one game", "เลือกเกมอย่างน้อย 1 เกม", "至少选择一个游戏", "ゲームを1つ以上選んでください"], hdTitle:["Hire {n}", "จ้าง {n} เล่นเกม", "雇用 {n}", "{n} に依頼"], hdGame:["Game", "เกม", "游戏", "ゲーム"], hdQty:["How many {u}", "จำนวน ({u})", "数量（{u}）", "数（{u}）"], hdWhen:["When do you want to play", "อยากเล่นเมื่อไหร่", "想什么时候玩", "いつ遊びたい？"], hdWhenPh:["e.g. tonight 9 pm", "เช่น คืนนี้ 3 ทุ่ม", "例：今晚9点", "例：今夜21時"], hdNote:["Message", "ข้อความถึงผู้รับจ้าง", "留言", "メッセージ"], hdNotePh:["Rank, what you want to do, anything else", "แรงค์ อยากเล่นแบบไหน หรือรายละเอียดอื่น", "段位、想怎么玩等", "ランクや希望など"], hdTotal:["Total", "รวม", "合计", "合計"], hdHow:["Nothing is paid now. If they accept, a PromptPay QR for this amount appears in the order chat. Pay, attach the slip, and play once they confirm.", "ยังไม่ต้องจ่ายตอนนี้ ถ้าผู้รับจ้างตอบรับ จะมี QR พร้อมเพย์ตามยอดนี้ขึ้นในแชทงานจ้าง โอนแล้วแนบสลิป เมื่อเขายืนยันว่าได้รับเงินก็เริ่มเล่นได้", "现在无需付款。对方接受后，订单聊天会出现该金额的 PromptPay 二维码。付款并上传凭证，对方确认后即可开始。", "今は支払い不要です。承諾されると注文チャットにこの金額のPromptPay QRが表示されます。支払って明細を添付し、確認後に開始。"], hdSend:["Send request", "ส่งคำขอจ้าง", "发送请求", "依頼を送る"], heOpen:["You already have an open order with this player", "คุณมีงานจ้างที่ยังไม่จบกับผู้เล่นคนนี้อยู่แล้ว", "你与该玩家已有进行中的订单", "この相手との未完了の依頼があります"], heUnavail:["This player isn't taking jobs right now", "ผู้เล่นคนนี้ไม่ได้รับงานอยู่ตอนนี้", "该玩家目前不接单", "この相手は現在受付していません"], heMany:["Too many requests today. Try tomorrow", "วันนี้ส่งคำขอเยอะเกินไป ลองใหม่พรุ่งนี้", "今天请求太多，明天再试", "本日の依頼が多すぎます"], odTitle:["Hire orders", "งานจ้าง", "订单", "依頼"], odNone:["No orders yet", "ยังไม่มีงานจ้าง", "暂无订单", "依頼はまだありません"], odYouHire:["You hired", "คุณจ้าง", "你雇用", "あなたが依頼"], odHiresYou:["Hires you", "จ้างคุณ", "雇用你", "あなたに依頼"], odSt_requested:["Waiting for reply", "รอตอบรับ", "等待回复", "返事待ち"], odSt_accepted:["Waiting for payment", "รอชำระเงิน", "等待付款", "支払い待ち"], odSt_declined:["Declined", "ปฏิเสธแล้ว", "已拒绝", "辞退"], odSt_paid_claimed:["Checking payment", "รอยืนยันยอดเงิน", "确认付款中", "入金確認中"], odSt_paid:["Paid · ready to play", "ชำระแล้ว · พร้อมเล่น", "已付款·可以开玩", "支払済・プレイ可"], odSt_done:["Done", "จบงานแล้ว", "已完成", "完了"], odSt_cancelled:["Cancelled", "ยกเลิกแล้ว", "已取消", "キャンセル"], odBack:["← All orders", "← งานจ้างทั้งหมด", "← 全部订单", "← すべての依頼"], odWhen:["When", "เวลา", "时间", "日時"], odAccept:["Accept job", "ตอบรับงาน", "接受", "承諾"], odDecline:["Decline", "ปฏิเสธ", "拒绝", "辞退"], odCancel:["Cancel order", "ยกเลิกงาน", "取消订单", "依頼を取消"], odSlip:["Attach transfer slip", "แนบสลิปการโอน", "上传转账凭证", "振込明細を添付"], odGotMoney:["I received the money", "ได้รับเงินแล้ว", "已收到款项", "入金を確認"], odNoMoney:["Not received yet", "ยังไม่ได้รับเงิน", "尚未收到", "まだ届いていない"], odFinish:["Mark as finished", "จบงาน", "完成订单", "完了にする"], odReport:["Report a problem", "แจ้งปัญหา", "举报问题", "問題を報告"], odRate:["Rate this player", "ให้คะแนนผู้เล่น", "评价该玩家", "この相手を評価"], odReviewPh:["How was it? (optional)", "เป็นยังไงบ้าง (ไม่บังคับ)", "体验如何？（可选）", "どうでしたか？（任意）"], odRateSend:["Send review", "ส่งรีวิว", "提交评价", "レビューを送る"], odYourRating:["Your rating: {n} ★", "คุณให้คะแนน {n} ★", "你的评分：{n} ★", "あなたの評価：{n} ★"], odPayTitle:["Pay {n} baht by PromptPay", "โอน {n} บาท ผ่านพร้อมเพย์", "通过 PromptPay 支付 {n} 泰铢", "PromptPayで{n}バーツ支払う"], odPayTo:["To {n} · {p}", "ถึง {n} · {p}", "收款人 {n} · {p}", "宛先 {n} · {p}"], odPayHow:["Scan with any Thai banking app, then attach your slip here. Only pay the amount agreed in this order.", "สแกนด้วยแอปธนาคารไหนก็ได้ แล้วแนบสลิปในแชทนี้ โอนตามยอดในงานจ้างนี้เท่านั้น", "用任意泰国银行App扫码，然后在此上传凭证。只支付订单中约定的金额。", "タイの銀行アプリで読み取り、ここに明細を添付してください。合意額のみ支払ってください。"], odPayLoading:["Loading QR…", "กำลังโหลด QR…", "正在加载二维码…", "QRを読み込み中…"], odSlipTag:["Transfer slip", "สลิปการโอน", "转账凭证", "振込明細"], odSys_req:["Order sent. Waiting for the player to reply.", "ส่งคำขอจ้างแล้ว รอผู้รับจ้างตอบรับ", "订单已发送，等待对方回复。", "依頼を送信しました。返事を待っています。"], odSys_declined:["The player declined this order.", "ผู้รับจ้างปฏิเสธงานนี้", "对方拒绝了该订单。", "相手が辞退しました。"], odSys_paid:["Payment confirmed. Time to play! 🎮", "ยืนยันการชำระเงินแล้ว ไปเล่นกันเลย 🎮", "付款已确认，开玩吧！🎮", "入金確認済み。プレイしよう！🎮"], odSys_not_received:["The player hasn't seen the money yet. Check the slip and try again.", "ผู้รับจ้างยังไม่เห็นยอดเงิน ตรวจสลิปแล้วแนบใหม่ได้", "对方尚未收到款项，请检查凭证后重试。", "まだ入金が確認できません。明細を確認してください。"], odSys_done:["Order finished.", "จบงานแล้ว", "订单已完成。", "完了しました。"], odSys_cancelled:["Order cancelled.", "งานนี้ถูกยกเลิก", "订单已取消。", "キャンセルされました。"], odSafety:["Keep payment and chat inside this order. Never share passwords or OTP codes, and report anything that feels wrong.", "ชำระเงินและคุยกันในแชทนี้เท่านั้น อย่าให้รหัสผ่านหรือ OTP กับใคร และกดแจ้งปัญหาถ้ารู้สึกไม่ปลอดภัย", "请在此订单内付款和沟通。切勿透露密码或验证码，如有异常请举报。", "支払いと会話はこの依頼内で。パスワードやOTPは教えず、問題があれば報告を。"], odReportTitle:["What went wrong?", "เกิดปัญหาอะไร", "出了什么问题？", "何が問題ですか？"], odReported:["Reported. An admin will read this order", "แจ้งปัญหาแล้ว แอดมินจะเข้ามาดูงานนี้", "已举报，管理员会查看该订单", "報告しました。管理者が確認します"], odClosed:["This chat is closed", "แชทนี้ปิดแล้ว", "聊天已关闭", "このチャットは終了しました"], adComp:["Gaming buddies", "ผู้รับจ้างเล่นเกม", "陪玩", "ゲーム相手"], adApprove:["Approve", "อนุมัติ", "批准", "承認"], adReject:["Reject", "ไม่อนุมัติ", "拒绝", "却下"], adPause:["Pause", "พักการแสดง", "暂停", "停止"], adRejectWhy:["Reason shown to the player (optional)", "เหตุผลที่จะแจ้งผู้สมัคร (ไม่บังคับ)", "告知申请人的原因（可选）", "申請者への理由（任意）"], adHireRep:["Reported orders", "งานจ้างที่ถูกแจ้งปัญหา", "被举报的订单", "報告された依頼"], adOpenOrder:["Open chat", "เปิดแชท", "打开聊天", "チャットを開く"], adCompN:["{a} orders · {b} paid", "งานจ้าง {a} · ชำระแล้ว {b}", "订单 {a} · 已付款 {b}", "依頼 {a} · 支払済 {b}"],
 tPic:["Picture updated","อัปเดตรูปแล้ว","头像已更新","画像を更新しました"], tNotImg:["That file isn't an image","ไฟล์นี้ไม่ใช่รูปภาพ","该文件不是图片","画像ファイルではありません"], tFail:["Something went wrong. Try again.","เกิดข้อผิดพลาด ลองใหม่อีกครั้ง","出了点问题，请重试。","エラーが発生しました。もう一度お試しください。"], tAdded:["Added {n}","เพิ่ม {n} แล้ว","已添加 {n}","{n} を追加しました"]
 };
 const OPT = { // option labels: [th, zh, ja]
@@ -703,8 +767,8 @@ function layoutOf(p){
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const ROUTES = ["home","quick","parties","news","tournament","valorant","rov","roblox","pubg","cs2","apex","lol","dota2","mlbb","rooms","setup","profile","admin","event","pop","privacy","terms"];
-function route(){ const h = decodeURIComponent(location.hash.replace("#","")); if(/^u-[A-Za-z0-9_]{3,16}$/.test(h)) return "user"; if(/^r-[0-9a-f-]{36}$/.test(h)) return "vroom"; return ROUTES.includes(h)?h:"home"; }
+const ROUTES = ["home","quick","parties","news","tournament","valorant","rov","roblox","pubg","cs2","apex","lol","dota2","mlbb","rooms","setup","profile","admin","event","pop","hire","hire-join","orders","privacy","terms"];
+function route(){ const h = decodeURIComponent(location.hash.replace("#","")); if(/^u-[A-Za-z0-9_]{3,16}$/.test(h)) return "user"; if(/^r-[0-9a-f-]{36}$/.test(h)) return "vroom"; if(/^o-[0-9a-f-]{36}$/.test(h)) return "order"; return ROUTES.includes(h)?h:"home"; }
 function go(r){ if(location.hash.replace("#","")===r){ render(); window.scrollTo(0,0); } else location.hash = r; }
 let toastT; function toast(msg,ms){ const el=$("#toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove("show"),ms||2000); }
 function presetSVG(i){ const c = AV_COLORS[i%AV_COLORS.length]; const m = ['<rect x="22" y="40" width="20" height="5"/>','<rect x="22" y="40" width="20" height="5"/><rect x="18" y="36" width="5" height="5"/><rect x="41" y="36" width="5" height="5"/>','<rect x="26" y="39" width="12" height="8"/>'];
@@ -734,7 +798,7 @@ async function loadMe(){
   const [{data:p},{data:c}] = await Promise.all([sb.rpc("get_profile",{p_id:session.user.id}), sb.from("profile_contacts").select("*").eq("id",session.user.id).maybeSingle()]);
   S.me = p ? {...p, contacts: c || {discord:"",line:"",instagram:"",show:"friends"}} : null;
   if(S.me){ sb.from("bans").select("user_id").eq("user_id",S.me.id).maybeSingle().then(async({data})=>{ if(data){ stopRoom(); stopSocial(); try{ await sb.auth.signOut(); }catch(e){} S.me=null; S.isAdmin=false; go("home"); toast(t("youBanned")); } });
-    loadStories(S.me.id,true); loadHistory(S.me.id); loadRep(S.me.id); startSocial(); startOnline(); loadSugg(true); pushCheck(); loadParties(); sb.from("admins").select("user_id").eq("user_id",S.me.id).maybeSingle().then(({data})=>{ S.isAdmin = !!data; drawNav(); if(route()==="admin") render(); if(route()==="event") loadEvent(); }); }
+    loadStories(S.me.id,true); loadHistory(S.me.id); loadRep(S.me.id); startSocial(); startOnline(); loadSugg(true); pushCheck(); loadParties(); loadLogin(); loadCompOf(S.me.id); sb.from("admins").select("user_id").eq("user_id",S.me.id).maybeSingle().then(({data})=>{ S.isAdmin = !!data; drawNav(); if(route()==="admin") render(); if(route()==="event") loadEvent(); }); }
 }
 async function saveProfile(patch,quiet){
   Object.assign(S.me,patch);
@@ -774,7 +838,7 @@ async function loadViewing(name){
   S.viewKey = name; S.viewing = undefined;
   const { data:p } = await sb.rpc("get_profile",{p_username:name});
   if(S.viewKey!==name) return;
-  if(p){ const { data:c } = await sb.from("profile_contacts").select("*").eq("id",p.id).maybeSingle(); S.viewing = {...p,contacts:c||null}; loadStories(p.id,false); loadHistory(p.id); loadRep(p.id); loadFriendsOf(p.id); }
+  if(p){ const { data:c } = await sb.from("profile_contacts").select("*").eq("id",p.id).maybeSingle(); S.viewing = {...p,contacts:c||null}; loadCompOf(p.id); loadStories(p.id,false); loadHistory(p.id); loadRep(p.id); loadFriendsOf(p.id); }
   else S.viewing = null;
   render();
 }
@@ -791,11 +855,11 @@ function navHTML(){
   const u = S.me, r = route();
   const link = (id,label) => `<button data-go="${id}" ${r===id?'aria-current="page"':""}>${label}</button>`;
   return `<button class="logo" data-go="home">GameZone</button>
-  <nav class="nav-links" aria-label="Main">${link("quick","⚡ "+t("qNav"))}${link("parties","📅 "+t("ptNav"))}${link("valorant","Valorant")}${link("rov","RoV")}${link("roblox","Roblox")}${link("rooms",t("rooms"))}${link("news",t("nNav"))}${link("tournament",t("tourNav"))}${link("event",t("event"))}</nav>
+  <nav class="nav-links" aria-label="Main">${link("quick","⚡ "+t("qNav"))}${link("parties","📅 "+t("ptNav"))}${link("hire","🎮 "+t("hrNav"))}${link("valorant","Valorant")}${link("rov","RoV")}${link("roblox","Roblox")}${link("rooms",t("rooms"))}${link("news",t("nNav"))}${link("tournament",t("tourNav"))}${link("event",t("event"))}</nav>
   <div class="search" id="search"><input class="inp" id="q" type="search" placeholder="${t("searchPh")}" aria-label="${t("searchPh")}" autocomplete="off" maxlength="24"><div class="q-menu" id="q-menu" hidden></div></div>
   <div class="nav-right">${u
     ? `<button class="btn small" data-act="notifs" aria-label="${t("notifs")}">🔔${notifCount()?`<b class="badge">${notifCount()>99?"99+":notifCount()}</b>`:""}</button><button class="me-btn" data-act="menu" aria-haspopup="true" aria-expanded="${S.menu}"><span>${esc(u.display_name)}</span>${avatar(u,38)}</button>
-       ${S.menu?`<div class="menu"><button data-go="profile">${t("yourProfile")}</button><button data-go="rooms">${t("openRooms")}</button><button data-act="settings">${t("settings")}</button>${S.isAdmin?`<button data-go="admin">${t("admin")}</button>`:""}<button data-act="logout">${t("logout")}</button></div>`:""}`
+       ${S.menu?`<div class="menu"><button data-go="profile">${t("yourProfile")}</button><button data-go="orders">💼 ${t("hrMyOrders")}</button><button data-act="login-open">🎁 ${t("lgMenu")}${S.login&&!S.login.claimed?" •":""}</button><button data-go="rooms">${t("openRooms")}</button><button data-act="settings">${t("settings")}</button>${S.isAdmin?`<button data-go="admin">${t("admin")}</button>`:""}<button data-act="logout">${t("logout")}</button></div>`:""}`
     : `<button class="btn small" data-act="auth" data-tab="login">${t("login")}</button><button class="me-btn" data-act="auth" data-tab="signup" aria-label="${t("signup")}">${avatar(null,38)}</button>`}
   </div>`;
 }
@@ -826,6 +890,7 @@ const views = {
       <div class="hero-cta"><button class="btn coral big" data-act="scroll-games">${t("find")}</button><button class="btn mid" data-go="quick" style="background:var(--mustard);color:#2A2222;text-shadow:none">⚡ ${t("qHero")}</button>${second}</div></section>
     <section class="block" id="games-block"><div class="head"><h2>${t("pick")}</h2><span class="mono">${t("moreGames")}</span></div>
       <div class="grid g3">${Object.entries(GAMES).map(([id,g])=>pwWrap(id,`<button class="tile ${g.soon?"soon":""}" data-go="${id}"><div ${bandAttr(id)}><h3>${g.name}</h3>${g.soon?`<span class="soon-tag">${t("devTag")}</span>`:""}</div><div class="body"><span>${g.blurb[LI[S.lang]]}</span><span class="mono">${g.soon?t("devShort"):t("nRooms",{n:S.vrooms.filter(r=>(r.game||"valorant")===id).length})}</span></div></button>`)).join("")}</div></section>
+    <section class="block home-comps"><div class="head"><h2>🎮 ${t("hrSide")} <span class="tag">${t("hrAdultTag")}</span></h2><button class="btn small" data-go="hire">${t("hrSeeAll")}</button></div>${compStripHTML()}</section>
     ${S.me?`<section class="block home-sugg"><div class="head"><h2>${t("sgTitle")}</h2><span class="mono">${t("sgSortShort")}</span></div><div class="card"><div id="home-sugg" class="sglist">${suggListHTML(6)}</div></div></section>`:""}
     <section class="block"><div class="head"><h2>${t("ptTitle")}</h2><button class="btn small" data-go="parties">${t("seeAll")}</button></div>${partyListHTML("",4)}</section>
     <section class="block"><div class="head"><h2>${t("openRooms")}</h2><button class="btn small" data-go="rooms">${t("seeAll")}</button></div>
@@ -933,6 +998,7 @@ function profileHTML(p,own){
         ${repTags(p.id)}
       </div>
     </div>
+    ${compProfileHTML(p,own)}
     <div class="hls">
       ${own?`<button class="hl" data-act="add-story"><span class="c">+</span><span class="n">${t("newS")}</span></button>`:""}
       ${hls.map(([name,list])=>`<button class="hl" data-act="view-hl" data-uid="${p.id}" data-name="${esc(name)}"><span class="c">${list[0].kind==="video"?`<video src="${esc(mediaURL(list[0].path))}#t=0.1" muted playsinline preload="metadata"></video>`:`<img src="${esc(mediaURL(list[0].path))}" alt="">`}</span><span class="n">${esc(name)}</span></button>`).join("")}
@@ -1114,7 +1180,7 @@ async function refreshRoom(first){
 }
 async function loadMsgs(){
   const id = RC.id; if(!id) return;
-  const { data } = await sb.from("room_messages").select("id,body,created_at,user_id").eq("room_id",id).order("id",{ascending:false}).limit(150);
+  const { data } = await sb.from("room_messages").select("id,body,created_at,user_id,image").eq("room_id",id).order("id",{ascending:false}).limit(150);
   if(RC.id!==id || !data) return;
   let added = false; data.forEach(m=>{ if(!RC.msgs.some(x=>x.id===m.id)){ RC.msgs.push(m); added = true; } });
   if(added || !RC.msgsLoaded){ RC.msgsLoaded = true; await afterMsgs(); }
@@ -1249,7 +1315,7 @@ const roomParts = {
     return RC.msgs.map((m,i)=>{ const prev = RC.msgs[i-1], cont = prev && prev.user_id===m.user_id && new Date(m.created_at)-new Date(prev.created_at)<3e5, p = RC.people[m.user_id]||{};
       const tm = new Date(m.created_at).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
       const link = inner => `<button class="plink" data-go="u-${esc(p.username||"")}">${inner}</button>`;
-      return `<div class="msg ${cont?"cont":""}">${cont?"<span></span>":link(avatar(p,34))}<div>${cont?"":`${link(`<b>${esc(p.display_name||"")}</b>`)}<time>${tm}</time>`}<div class="b">${isBlockedId(m.user_id)?`<span class="muted">${t("hiddenMsg")}</span>`:esc(m.body)}</div></div></div>`; }).join(""); }
+      return `<div class="msg ${cont?"cont":""}">${cont?"<span></span>":link(avatar(p,34))}<div>${cont?"":`${link(`<b>${esc(p.display_name||"")}</b>`)}<time>${tm}</time>`}<div class="b">${isBlockedId(m.user_id)?`<span class="muted">${t("hiddenMsg")}</span>`:(m.image?`<button class="cimg" data-act="img-view" data-src="${esc(mediaURL(m.image))}"><img src="${esc(mediaURL(m.image))}" alt="" loading="lazy" onload="const e=document.getElementById('rm-msgs'); if(e&&e.scrollHeight-e.scrollTop-e.clientHeight<400) e.scrollTop=e.scrollHeight"></button>`:"")+(m.body?`<span>${esc(m.body)}</span>`:"")}</div></div></div>`; }).join(""); }
 };
 function updateRoom(part){ if(part==="voice" && document.activeElement && document.activeElement.classList && document.activeElement.classList.contains("vol")) return;
   const el = document.getElementById("rm-"+part); if(!el || !RC.data || !RC.member) return;
@@ -1275,7 +1341,7 @@ views.vroom = function(){
     <div class="rm-body">
       <aside class="card rm-col" id="rm-voice">${roomParts.voice()}</aside>
       <section class="card rm-chat"><div id="rm-msgs">${roomParts.msgs()}</div>
-        <form class="chat-form" data-form="chat"><input class="inp" id="chat-in" maxlength="500" placeholder="${t("chatPh")}" autocomplete="off" aria-label="${t("chat")}"><button class="btn coral" type="submit">${t("send")}</button></form></section>
+        <form class="chat-form" data-form="chat"><input type="file" id="chat-file" accept="image/*" hidden><button class="btn" type="button" data-act="chat-img" aria-label="${t("chatImg")}" title="${t("chatImg")}">📷</button><input class="inp" id="chat-in" maxlength="500" placeholder="${t("chatPh")}" autocomplete="off" aria-label="${t("chat")}"><button class="btn coral" type="submit">${t("send")}</button></form></section>
       <aside class="card rm-col" id="rm-members">${roomParts.members()}</aside>
     </div></div>`;
 };
@@ -1303,10 +1369,297 @@ async function roomClick(a,d,el){
 }
 async function sendChat(){
   const inp = $("#chat-in"), body = inp.value.trim(); if(!body || !RC.id) return; inp.value = "";
-  const { data, error } = await sb.from("room_messages").insert({room_id:RC.id,body}).select("id,body,created_at,user_id,room_id").single();
+  const { data, error } = await sb.from("room_messages").insert({room_id:RC.id,body}).select("id,body,created_at,user_id,room_id,image").single();
   if(error){ inp.value = body; return toast(t("tFail")); }
   RC.forceScroll = true; addMsg(data);
 }
+
+async function sendChatImage(file){
+  if(!file || !RC.id || !S.me) return; if(!/^image\//.test(file.type)) return toast(t("tNotImg")); if(file.size > 25e6) return toast(t("chatImgBig"));
+  toast(t("chatSending"));
+  try{ const blob = await resizeImage(file,1600,false); if(blob.size > 10e6) return toast(t("chatImgBig"));
+    const path = `${S.me.id}/chat-${Date.now()}.jpg`;
+    const up = await sb.storage.from("media").upload(path, blob, {contentType:"image/jpeg", upsert:false}); if(up.error) throw up.error;
+    const inp = $("#chat-in"), body = inp ? inp.value.trim().slice(0,500) : ""; if(inp) inp.value = "";
+    const { data, error } = await sb.from("room_messages").insert({room_id:RC.id,body,image:path}).select("id,body,created_at,user_id,room_id,image").single(); if(error) throw error;
+    RC.forceScroll = true; addMsg(data);
+  }catch(e){ toast(t("tFail")); }
+}
+document.addEventListener("change", e => { if(e.target.id==="chat-file"){ const f = e.target.files && e.target.files[0]; e.target.value = ""; sendChatImage(f); } });
+
+/* ---------- hire a gaming buddy ---------- */
+S.comps = null; S.compOf = {}; S.myComp = undefined; S.orders = null; S.cf = null; S.hrGame = "";
+let OC = {id:null}, qrLib = null;
+const unitTxt = u => t(u==="game"?"hrUnitGame":"hrUnitHour"), perTxt = u => t(u==="game"?"hrPerGame":"hrPerHour");
+const baht = n => "฿"+Number(n||0).toLocaleString("th-TH");
+const isAdult = () => S.me && Number(S.me.age) >= 18;
+const minorBlocked = () => S.me && S.me.age != null && Number(S.me.age) < 18;
+const stars = r => r ? `<span class="stars">★ ${Number(r).toFixed(1)}</span>` : `<span class="tag">${t("hrNew")}</span>`;
+async function loadComps(){ if(!sb) return; const { data } = await sb.rpc("companion_list"); S.comps = data || []; if(["hire","home"].includes(route()) && !S.dialog) rerender(); else drawLSide(); }
+async function loadCompOf(uid){ if(!sb || !uid) return; const { data } = await sb.rpc("companion_get",{p_user:uid}); S.compOf[uid] = data || null; if(["user","profile"].includes(route()) && !S.dialog) rerender(); }
+async function loadMyComp(){ if(!sb || !S.me) return; const { data } = await sb.rpc("companion_me"); S.myComp = data || null; if(route()==="hire-join" && !S.dialog){ S.cf = null; rerender(); } }
+async function loadOrders(){ if(!sb || !S.me) return; const { data } = await sb.rpc("hire_list"); S.orders = data || []; if(route()==="orders" && !S.dialog) rerender(); }
+function compCard(c){ const img = c.photo ? mediaURL(c.photo) : "";
+  return `<div class="card ccard"><button class="cimgw" data-go="u-${esc(c.username)}" aria-label="${esc(c.display_name)}">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:avatar(c,96)}<span class="cprice">${baht(c.price)} <small>${perTxt(c.unit)}</small></span></button>
+    <div class="cbody"><div class="cname">${avatar(c,28)}<b>${esc(c.display_name)}</b>${stars(c.rating)}</div><p>${esc(c.headline)}</p>
+    <div class="chips">${c.games.map(g=>`<span class="tag">${esc(GAMES[g]?GAMES[g].name:g)}</span>`).join("")}${c.done?`<span class="mono">${t("hrDoneN",{n:c.done})}</span>`:""}</div>
+    <button class="btn small coral" data-go="u-${esc(c.username)}">${t("hrView")}</button></div></div>`; }
+function compListFor(g){ return (S.comps||[]).filter(c=>!g || c.games.includes(g)).filter(c=>!S.me || c.id!==S.me.id || true); }
+function compStripHTML(){ if(minorBlocked()) return `<p class="muted">${t("hrAdult")}</p>`; if(!S.comps){ loadComps(); return `<p class="mono">${t("loading")}</p>`; }
+  const list = S.comps.slice(0,8); return list.length ? `<div class="cstrip">${list.map(c=>`<button class="cmini" data-go="u-${esc(c.username)}">${c.photo?`<img src="${esc(mediaURL(c.photo))}" alt="" loading="lazy">`:avatar(c,64)}<b>${esc(c.display_name)}</b><span>${baht(c.price)} ${perTxt(c.unit)}</span></button>`).join("")}</div>`
+    : `<p class="muted">${t("hrNone")} <button class="btn small" data-go="hire-join">${t("hrJoin")}</button></p>`; }
+function drawLSide(){ const root = $("#lside-root"); if(!root) return; const show = route()==="home" && window.innerWidth >= 1500 && !minorBlocked();
+  document.body.classList.toggle("lside", show);
+  if(!show){ root.innerHTML = ""; return; } if(!S.comps){ root.innerHTML = ""; loadComps(); return; }
+  root.innerHTML = `<aside class="lside" aria-label="${t("hrSide")}"><div class="rm-row"><b>🎮 ${t("hrSide")}</b><span class="tag">${t("hrAdultTag")}</span></div>
+    <div class="lslist">${S.comps.slice(0,10).map(c=>`<button class="lsitem" data-go="u-${esc(c.username)}">${c.photo?`<img src="${esc(mediaURL(c.photo))}" alt="" loading="lazy">`:avatar(c,52)}<span><b>${esc(c.display_name)}${ONLINE.has(c.id)?` <i class="odot-inline"></i>`:""}</b><span class="muted">${esc(c.games.map(g=>GAMES[g]?GAMES[g].name:g).join(", "))}</span><span class="lsprice">${baht(c.price)} ${perTxt(c.unit)}</span></span></button>`).join("") || `<p class="muted">${t("hrNone")}</p>`}</div>
+    <div class="chips"><button class="btn small coral" data-go="hire">${t("hrSeeAll")}</button><button class="btn small" data-go="hire-join">${t("hrJoin")}</button></div></aside>`; }
+window.addEventListener("resize", ()=>{ clearTimeout(window.__lsT); window.__lsT = setTimeout(drawLSide,150); });
+
+views.hire = function(){
+  if(!S.comps) loadComps();
+  const g = S.hrGame, list = compListFor(g);
+  return `<div class="game-hero"><span class="mono">${t("hrAdultTag")} · GZ</span><h1>${t("hrTitle")}</h1><p class="muted">${t("hrSub")}</p>
+      <div class="chips" style="margin-top:12px"><button class="btn coral" data-go="hire-join">${t("hrJoin")}</button>${S.me?`<button class="btn" data-go="orders">💼 ${t("hrMyOrders")}</button>`:""}</div></div>
+    ${minorBlocked()?`<section class="block"><div class="banner"><span>${t("hrAdult")}</span></div></section>`:`
+    <section class="block"><div class="chips" style="margin-bottom:16px">${[["",t("allG")],...Object.keys(GAMES).filter(k=>(S.comps||[]).some(c=>c.games.includes(k))).map(k=>[k,GAMES[k].name])].map(([k,l])=>`<button class="chip" data-act="hr-filter" data-v="${k}" aria-pressed="${g===k}">${l}</button>`).join("")}</div>
+      ${!S.comps?`<p class="mono">${t("loading")}</p>`:list.length?`<div class="cgrid">${list.map(compCard).join("")}</div>`:`<p class="muted">${t("hrNone")}</p>`}</section>`}`;
+};
+
+function compProfileHTML(p,own){ const c = S.compOf[p.id];
+  if(c === undefined || c === null) return "";
+  if(!own && c.status !== "approved") return "";
+  const pics = (c.photos||[]).map(x=>`<button class="cpic" data-act="img-view" data-src="${esc(mediaURL(x))}"><img src="${esc(mediaURL(x))}" alt="" loading="lazy"></button>`).join("");
+  const stTag = own ? `<span class="tag ${c.status==="approved"?"open":c.status==="rejected"?"full":""}">${t({approved:"hrApproved",pending:"hrPending",rejected:"hrRejected",paused:"hrPaused"}[c.status])}</span>` : "";
+  return `<section class="card csvc"><div class="rm-row" style="align-items:flex-start"><div><span class="mono">🎮 ${t("hrService")} · ${t("hrAdultTag")}</span><h2 style="margin:4px 0">${esc(c.headline)}</h2>
+      <div class="chips" style="align-items:center"><b class="cbig">${baht(c.price)} <small>${perTxt(c.unit)}</small></b>${stars(c.rating)}${c.rating_n?`<span class="mono">(${c.rating_n})</span>`:""}${c.orders_done?`<span class="mono">${t("hrDoneN",{n:c.orders_done})}</span>`:""}${stTag}</div></div>
+      <div class="chips">${own?`<button class="btn small" data-go="hire-join">${t("hrEdit")}</button>${["approved","paused"].includes(c.status)?`<button class="btn small" data-act="comp-pause" data-on="${c.status==="approved"}">${t(c.status==="approved"?"hrPause":"hrResume")}</button>`:""}`
+        : `<button class="btn coral" data-act="hire-open" data-id="${p.id}">${t("hrHire")}</button>`}</div></div>
+    ${pics?`<div class="cpics">${pics}</div>`:""}
+    <div class="csvc-info"><div><span class="mono">${t("hfGames")}</span><div class="chips">${c.games.map(g=>`<span class="tag">${esc(GAMES[g]?GAMES[g].name:g)}</span>`).join("")}</div></div>
+      <div><span class="mono">${t("hrSchedule")}</span><div class="chips">${(c.times||[]).map(x=>`<span class="tag">${esc(tl(x))}</span>`).join("")}</div>${c.schedule?`<p class="muted" style="margin:4px 0 0">${esc(c.schedule)}</p>`:""}</div></div>
+    ${c.about?`<p style="white-space:pre-wrap;max-width:70ch">${esc(c.about)}</p>`:""}
+    <div><span class="mono">${t("hrReviews")}</span>${(c.reviews||[]).length?`<div class="creviews">${c.reviews.map(r=>`<div class="crev">${avatar(r,26)}<div><b>${esc(r.name)}</b> <span class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span>${r.review?`<p>${esc(r.review)}</p>`:""}</div></div>`).join("")}</div>`:`<p class="muted">${t("hrNoReviews")}</p>`}</div></section>`;
+}
+
+/* apply / edit form */
+function cfFrom(c){ const pv = (c&&c.private)||{};
+  return {first:pv.first_name||"", last:pv.last_name||"", phone:pv.phone||"", email:pv.email||"", pp:pv.promptpay||"", headline:c?c.headline:"", games:c?c.games.slice():(S.me?S.me.playing.filter(k=>GAMES[k]):[]),
+    price:c?c.price:"", unit:c?c.unit:"hour", times:c?c.times.slice():(S.me?(S.me.times||[]).slice():[]), schedule:c?c.schedule:"", about:c?c.about:"", photos:c?c.photos.slice():[], agree:false}; }
+function cfRead(){ const f = S.cf; if(!f) return; const v = id => { const e = document.getElementById(id); return e ? e.value : undefined; };
+  [["first","cf-first"],["last","cf-last"],["phone","cf-phone"],["email","cf-email"],["pp","cf-pp"],["headline","cf-head"],["price","cf-price"],["unit","cf-unit"],["schedule","cf-sched"],["about","cf-about"]].forEach(([k,id])=>{ const x = v(id); if(x!==undefined) f[k] = x; });
+  const ag = document.getElementById("cf-agree"); if(ag) f.agree = ag.checked;
+  f.games = [...document.querySelectorAll('#cf-form .chip[data-group="cf-games"][aria-pressed="true"]')].map(b=>b.dataset.val);
+  f.times = [...document.querySelectorAll('#cf-form .chip[data-group="cf-times"][aria-pressed="true"]')].map(b=>b.dataset.val); }
+views["hire-join"] = function(){
+  if(S.booting) return views.loading();
+  if(!S.me || !isReady(S.me)) return `<div class="setup"><div class="card pop" style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><h2>${t("hfTitle")}</h2><p>${t("hfNeedLogin")}</p>${S.me?`<button class="btn coral" data-go="setup">${t("finishCta")}</button>`:`<div class="chips"><button class="btn coral" data-act="auth" data-tab="signup">${t("signup")}</button><button class="btn" data-act="auth" data-tab="login">${t("login")}</button></div>`}</div></div>`;
+  if(!isAdult()) return `<div class="setup"><div class="card pop"><h2>${t("hfTitle")}</h2><p>${t("hrAdult")}</p></div></div>`;
+  if(S.myComp === undefined){ loadMyComp(); return views.loading(); }
+  const c = S.myComp; if(!S.cf) S.cf = cfFrom(c); const f = S.cf;
+  const inp = (id,label,val,attrs) => `<label class="f">${label}<input class="inp" id="${id}" value="${esc(val||"")}" ${attrs||""}></label>`;
+  return `<div class="game-hero"><button class="back" data-go="hire">← ${t("hrTitle")}</button><h1>${t("hfTitle")}</h1><p class="muted">${t("hfSub")}</p>
+      ${c?`<div class="banner" style="margin-top:12px"><span><b>${t({approved:"hrApproved",pending:"hrPending",rejected:"hrRejected",paused:"hrPaused"}[c.status])}</b>${c.reject_reason?" · "+t("hfReason",{r:esc(c.reject_reason)}):""}</span>${["approved","paused"].includes(c.status)?`<button class="btn small" data-act="comp-pause" data-on="${c.status==="approved"}">${t(c.status==="approved"?"hrPause":"hrResume")}</button>`:""}${c.status==="approved"?`<button class="btn small" data-go="profile">${t("viewCta")}</button>`:""}</div>`:""}</div>
+    <form class="block cform" id="cf-form" data-form="comp" novalidate>
+      <div class="card"><h3>${t("hfPublic")}</h3>
+        ${inp("cf-head",t("hfHeadline"),f.headline,`maxlength="60" placeholder="${t("hfHeadPh")}"`)}
+        <div><p class="mono" style="margin:10px 0 6px">${t("hfGames")}</p>${chipSet("cf-games",Object.keys(GAMES),f.games)}</div>
+        <div class="row">${inp("cf-price",t("hfPrice"),f.price,'type="number" min="10" max="100000" inputmode="numeric"')}<label class="f">${t("hfUnit")}<select class="inp" id="cf-unit"><option value="hour" ${f.unit==="hour"?"selected":""}>${t("hrUnitHour")}</option><option value="game" ${f.unit==="game"?"selected":""}>${t("hrUnitGame")}</option></select></label></div>
+        <div><p class="mono" style="margin:10px 0 6px">${t("hfTimes")}</p>${chipSet("cf-times",TIMES,f.times)}</div>
+        ${inp("cf-sched",t("hfSched"),f.schedule,`maxlength="200" placeholder="${t("hfSchedPh")}"`)}
+        <label class="f">${t("hfAbout")}<textarea class="inp" id="cf-about" rows="4" maxlength="1000" placeholder="${t("hfAboutPh")}">${esc(f.about)}</textarea></label>
+        <div><p class="mono" style="margin:10px 0 6px">${t("hfPhotos")}</p><div class="cpics edit">${f.photos.map((x,i)=>`<div class="cpic"><img src="${esc(mediaURL(x))}" alt=""><button type="button" class="x" data-act="cf-photo-del" data-i="${i}" aria-label="${t("del")}">×</button>${i===0?`<span class="tag">cover</span>`:`<button type="button" class="tag" data-act="cf-photo-first" data-i="${i}">★</button>`}</div>`).join("")}
+          ${f.photos.length<4?`<button type="button" class="cpic add" data-act="cf-photo-add"><span>+</span>${t("hfAddPhoto")}</button>`:""}</div><input type="file" id="cf-file" accept="image/*" hidden></div>
+        ${c&&c.status!=="pending"?`<p class="hint">${t("hfReapprove")}</p>`:""}</div>
+      <div class="card"><h3>🔒 ${t("hfPrivate")}</h3>
+        <div class="row">${inp("cf-first",t("hfFirst"),f.first,'maxlength="60" autocomplete="given-name"')}${inp("cf-last",t("hfLast"),f.last,'maxlength="60" autocomplete="family-name"')}</div>
+        <div class="row">${inp("cf-phone",t("hfPhone"),f.phone,'maxlength="12" inputmode="tel" autocomplete="tel"')}${inp("cf-email",t("hfEmail"),f.email,'maxlength="120" type="email" autocomplete="email"')}</div>
+        ${inp("cf-pp",t("hfPP"),f.pp,'maxlength="12" inputmode="tel"')}<p class="hint">${t("hfPPHint")}</p></div>
+      <label class="check card" style="flex-direction:row"><input type="checkbox" id="cf-agree" ${f.agree?"checked":""}> <span>${t("hfAgree")}</span></label>
+      <p class="err" id="cf-err" role="alert"></p>
+      <div class="chips"><button class="btn coral" type="submit" id="cf-go">${c?t("hfSave"):t("hfSubmit")}</button></div></form>`;
+};
+async function compSubmit(){
+  cfRead(); const f = S.cf, err = $("#cf-err"), btn = $("#cf-go"), digits = x => String(x||"").replace(/\D/g,"");
+  if(!f.headline.trim() || f.headline.trim().length<3 || !f.first.trim() || !f.last.trim()) return err.textContent = t("heFill");
+  if(!f.games.length) return err.textContent = t("heGame");
+  const price = parseInt(f.price,10); if(!(price>=10 && price<=100000)) return err.textContent = t("hePrice");
+  if(!/^0\d{8,9}$/.test(digits(f.phone))) return err.textContent = t("hePhone");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.trim())) return err.textContent = t("heEmail");
+  if(!/^0\d{9}$/.test(digits(f.pp))) return err.textContent = t("hePP");
+  if(!f.photos.length) return err.textContent = t("hePhoto");
+  if(!f.agree) return err.textContent = t("heAgree");
+  btn.disabled = true; err.textContent = t("working");
+  const { data, error } = await sb.rpc("companion_apply",{p:{headline:f.headline.trim(),games:f.games.slice(0,5),price,unit:f.unit,times:f.times,schedule:f.schedule,about:f.about,photos:f.photos,agree:true,
+    first_name:f.first.trim(),last_name:f.last.trim(),phone:digits(f.phone),email:f.email.trim(),promptpay:digits(f.pp)}});
+  btn.disabled = false; if(error){ err.textContent = t(/adult/.test(error.message)?"hrAdult":/photos/.test(error.message)?"hePhoto":/profile/.test(error.message)?"hfNeedLogin":"tFail"); return; }
+  toast(data==="pending"?t("hfSent"):t("saved"),5000); S.cf = null; await loadMyComp(); loadCompOf(S.me.id); loadComps(); window.scrollTo(0,0);
+}
+async function cfAddPhoto(file){ if(!file) return; if(!/^image\//.test(file.type)) return toast(t("tNotImg"));
+  cfRead(); toast(t("working"));
+  try{ const blob = await resizeImage(file,1200,false), path = `${S.me.id}/comp-${Date.now()}.jpg`;
+    const up = await sb.storage.from("media").upload(path, blob, {contentType:"image/jpeg"}); if(up.error) throw up.error;
+    S.cf.photos.push(path); rerender(); }catch(e){ toast(t("tFail")); } }
+
+/* hire dialog */
+function hireFormDialog(d){ const c = S.compOf[d.id], p = S.viewing && S.viewing.id===d.id ? S.viewing : null; if(!c) return `<div class="dialog"><p class="mono">${t("loading")}</p></div>`;
+  const nm = p ? p.display_name : "";
+  return `<div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><h2 id="dlg-t">${t("hdTitle",{n:esc(nm)})}</h2><form data-form="hire" novalidate>
+    <div class="row"><label class="f">${t("hdGame")}<select class="inp" id="hd-game">${c.games.map(g=>`<option value="${esc(g)}">${esc(GAMES[g]?GAMES[g].name:g)}</option>`).join("")}</select></label>
+      <label class="f">${t("hdQty",{u:unitTxt(c.unit)})}<input class="inp" id="hd-qty" type="number" min="1" max="24" value="1" inputmode="numeric" data-price="${c.price}"></label></div>
+    <label class="f">${t("hdWhen")}<input class="inp" id="hd-when" maxlength="80" placeholder="${t("hdWhenPh")}"></label>
+    <label class="f">${t("hdNote")}<textarea class="inp" id="hd-note" rows="3" maxlength="300" placeholder="${t("hdNotePh")}"></textarea></label>
+    <div class="banner" style="margin:0"><span>${t("hdTotal")}: <b id="hd-total" style="font-size:20px">${baht(c.price)}</b> <span class="muted">(${baht(c.price)} ${perTxt(c.unit)})</span></span></div>
+    <p class="hint">${t("hdHow")}</p><p class="err" id="hd-err" role="alert"></p>
+    <div class="dialog-actions"><button class="btn ghost" type="button" data-act="close">${t("cancel")}</button><button class="btn coral" type="submit" id="hd-go">${t("hdSend")}</button></div></form></div>`; }
+document.addEventListener("input", e => { if(e.target.id==="hd-qty"){ const q = Math.max(1,Math.min(24,parseInt(e.target.value,10)||1)), el = $("#hd-total"); if(el) el.textContent = baht(q*Number(e.target.dataset.price)); } });
+const HIRE_ERR = {adult:"hrAdult",profile:"hfNeedLogin",open_order:"heOpen",unavailable:"heUnavail",too_many:"heMany",own:"heUnavail",login:"hfNeedLogin"};
+const hireErr = m => { const k = Object.keys(HIRE_ERR).find(x=>new RegExp("\\b"+x+"\\b").test(m||"")); return t(k?HIRE_ERR[k]:"tFail"); };
+async function hireSubmit(){ const d = S.dialog, err = $("#hd-err"), btn = $("#hd-go"); btn.disabled = true; err.textContent = t("working");
+  const { data, error } = await sb.rpc("hire_create",{p_comp:d.id,p_game:val("hd-game"),p_qty:Math.max(1,Math.min(24,parseInt(val("hd-qty"),10)||1)),p_note:val("hd-note"),p_when:val("hd-when")});
+  if(error){ btn.disabled = false; err.textContent = hireErr(error.message); return; }
+  S.dialog = null; renderDialog(); go("o-"+data); }
+function hireReportDialog(d){ return `<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><h2 id="dlg-t">${t("odReportTitle")}</h2><form data-form="hire-report"><textarea class="inp" id="hr-reason" rows="4" maxlength="500"></textarea><p class="err" id="hr-err" role="alert"></p>
+  <div class="dialog-actions"><button class="btn ghost" type="button" data-act="close">${t("cancel")}</button><button class="btn coral" type="submit">${t("odReport")}</button></div></form></div>`; }
+function compRejectDialog(d){ return `<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><h2 id="dlg-t">${t(d.st==="paused"?"adPause":"adReject")}</h2><form data-form="comp-reject"><label class="f">${t("adRejectWhy")}<textarea class="inp" id="cr-reason" rows="3" maxlength="300"></textarea></label>
+  <div class="dialog-actions"><button class="btn ghost" type="button" data-act="close">${t("cancel")}</button><button class="btn coral" type="submit">${t(d.st==="paused"?"adPause":"adReject")}</button></div></form></div>`; }
+
+/* my orders */
+views.orders = function(){
+  if(S.booting) return views.loading(); if(!S.me) return views.needLogin();
+  if(!S.orders){ loadOrders(); return views.loading(); }
+  return `<div class="game-hero"><button class="back" data-go="hire">← ${t("hrTitle")}</button><h1>💼 ${t("odTitle")}</h1></div>
+    <section class="block">${S.orders.length?`<div class="olist">${S.orders.map(o=>`<button class="card orow" data-go="o-${o.id}">${avatar(o.other,44)}<span class="ot"><b>${esc(o.other.display_name)}</b><span class="mono">${t(o.me_hirer?"odYouHire":"odHiresYou")} · ${esc(GAMES[o.game]?GAMES[o.game].name:o.game)} · ${o.qty} ${unitTxt(o.unit)}</span>${o.last?`<span class="muted">${esc(o.last.kind==="system"?t("odSys_"+o.last.body):o.last.kind==="pay"?t("odPayTitle",{n:o.total}):o.last.kind==="slip"?t("odSlipTag"):o.last.kind==="image"?"📷":o.last.body)}</span>`:""}</span>
+      <span class="oright"><b>${baht(o.total)}</b><span class="tag ost-${o.status}">${t("odSt_"+o.status)}</span></span></button>`).join("")}</div>`:`<p class="muted">${t("odNone")}</p><button class="btn coral" data-go="hire">${t("hrTitle")}</button>`}</section>`;
+};
+
+/* one order: details + private chat */
+function stopOrder(){ if(OC.ch){ try{ sb.removeChannel(OC.ch); }catch(e){} } OC = {id:null}; }
+async function startOrder(id){
+  stopOrder(); OC = {id, state:"loading", msgs:[]};
+  const [{data:o},{data:m}] = await Promise.all([sb.from("hire_orders").select("*").eq("id",id).maybeSingle(), sb.from("hire_messages").select("*").eq("order_id",id).order("id")]);
+  if(OC.id!==id) return; if(!o){ OC.state = "gone"; return render(); }
+  const { data:ppl } = await sb.from("profiles").select("id,username,display_name,avatar").in("id",[o.hirer_id,o.comp_id]);
+  OC.o = o; OC.msgs = m||[]; OC.people = {}; (ppl||[]).forEach(p=>OC.people[p.id]=p); OC.state = "ok";
+  if(["accepted","paid_claimed","paid","done"].includes(o.status)) loadPay();
+  OC.ch = sb.channel("order-"+id).on("postgres_changes",{event:"INSERT",schema:"public",table:"hire_messages",filter:"order_id=eq."+id},p=>{ if(!OC.msgs.some(x=>x.id===p.new.id)){ OC.msgs.push(p.new); drawOrderMsgs(true); } })
+    .on("postgres_changes",{event:"UPDATE",schema:"public",table:"hire_orders",filter:"id=eq."+id},p=>{ const was = OC.o.status; OC.o = {...OC.o,...p.new}; if(was!==OC.o.status){ if(["accepted","paid_claimed","paid","done"].includes(OC.o.status) && !OC.pay) loadPay(); drawOrderSide(); } }).subscribe();
+  render();
+}
+async function loadPay(){ const { data } = await sb.rpc("hire_pay_info",{p_order:OC.id}); if(!data) return; OC.pay = data; drawOrderMsgs(false); }
+function ppPayload(id, amount){ const f = (k,v) => k+String(v.length).padStart(2,"0")+v; let acc = String(id).replace(/\D/g,""); if(acc.length===10) acc = "0066"+acc.slice(1);
+  let p = f("00","01")+f("01","12")+f("29",f("00","A000000677010111")+f("01",acc))+f("58","TH")+f("53","764")+(amount?f("54",Number(amount).toFixed(2)):"")+"6304";
+  let c = 0xFFFF; for(let i=0;i<p.length;i++){ c ^= p.charCodeAt(i)<<8; for(let j=0;j<8;j++) c = (c&0x8000) ? ((c<<1)^0x1021)&0xFFFF : (c<<1)&0xFFFF; }
+  return p + c.toString(16).toUpperCase().padStart(4,"0"); }
+function loadQR(){ return qrLib || (qrLib = new Promise((ok,no)=>{ const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"; sc.onload = ()=>ok(window.qrcode); sc.onerror = ()=>{ qrLib = null; no(); }; document.head.appendChild(sc); })); }
+async function fillQR(){ const el = $("#pp-qr"); if(!el || !OC.pay || el.dataset.done) return; try{ const q = (await loadQR())(0,"M"); q.addData(ppPayload(OC.pay.promptpay, OC.pay.total)); q.make(); el.innerHTML = q.createSvgTag({cellSize:5,margin:3,scalable:true}); el.dataset.done = "1"; }catch(e){ el.textContent = "QR ✕"; } }
+const ppFmt = x => String(x||"").replace(/^(\d{3})(\d{3})(\d{4})$/,"$1-$2-$3");
+function orderMsgHTML(m){ const me = S.me && m.user_id===S.me.id, p = OC.people[m.user_id]||{}, tm = new Date(m.created_at).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+  if(m.kind==="system") return `<div class="osys">${esc(t("odSys_"+m.body))}</div>`;
+  if(m.kind==="pay"){ const pay = OC.pay; return `<div class="opay card"><b>💸 ${t("odPayTitle",{n:Number(m.body).toLocaleString("th-TH")})}</b>${pay?`<div class="ppqr" id="pp-qr"></div><div class="mono">PromptPay</div><b>${esc(ppFmt(pay.promptpay))}</b><span class="muted">${t("odPayTo",{n:esc(pay.name),p:baht(pay.total)})}</span>`:`<p class="muted">${t("odPayLoading")}</p>`}<p class="hint">${t("odPayHow")}</p></div>`; }
+  const img = m.image ? `<button class="cimg" data-act="img-view" data-src="${esc(mediaURL(m.image))}"><img src="${esc(mediaURL(m.image))}" alt="" loading="lazy"></button>` : "";
+  return `<div class="omsg ${me?"me":""}">${me?"":avatar(p,30)}<div class="obub">${m.kind==="slip"?`<span class="tag c-mustard">🧾 ${t("odSlipTag")}</span>`:""}${img}${m.body?`<span>${esc(m.body)}</span>`:""}<time>${tm}</time></div></div>`; }
+function drawOrderMsgs(scroll){ const el = $("#od-msgs"); if(!el) return; const near = el.scrollHeight-el.scrollTop-el.clientHeight<160; el.innerHTML = OC.msgs.map(orderMsgHTML).join(""); if(scroll===false?false:(near||scroll)) el.scrollTop = el.scrollHeight; fillQR(); }
+function orderActions(){ const o = OC.o, me = S.me.id, hirer = me===o.hirer_id, comp = me===o.comp_id, b = [];
+  if(comp && o.status==="requested") b.push(`<button class="btn coral" data-act="od-decide" data-ok="1">${t("odAccept")}</button>`,`<button class="btn" data-act="od-decide" data-ok="0">${t("odDecline")}</button>`);
+  if(hirer && ["accepted","paid_claimed"].includes(o.status)) b.push(`<button class="btn coral" data-act="od-slip">🧾 ${t("odSlip")}</button>`);
+  if(comp && ["paid_claimed","accepted"].includes(o.status)) b.push(`<button class="btn coral" data-act="od-paid" data-ok="1">✓ ${t("odGotMoney")}</button>`);
+  if(comp && o.status==="paid_claimed") b.push(`<button class="btn" data-act="od-paid" data-ok="0">${t("odNoMoney")}</button>`);
+  if(o.status==="paid") b.push(`<button class="btn coral" data-act="od-finish">${t("odFinish")}</button>`);
+  if(["requested","accepted"].includes(o.status) && (hirer||comp)) b.push(`<button class="btn ghost" data-act="od-cancel">${t("odCancel")}</button>`);
+  return b.join(""); }
+function orderSideHTML(){ const o = OC.o, other = OC.people[S.me.id===o.hirer_id?o.comp_id:o.hirer_id]||{}, hirer = S.me.id===o.hirer_id;
+  return `<div class="rm-row"><button class="plink" data-go="u-${esc(other.username||"")}" style="gap:10px;align-items:center">${avatar(other,48)}<span><b style="font-size:18px">${esc(other.display_name||"")}</b><br><span class="mono">${t(hirer?"odYouHire":"odHiresYou")}</span></span></button><span class="tag ost-${o.status}">${t("odSt_"+o.status)}</span></div>
+    <div class="odsum"><div><span class="mono">${t("hdGame")}</span><b>${esc(GAMES[o.game]?GAMES[o.game].name:o.game)}</b></div><div><span class="mono">${t("hdQty",{u:unitTxt(o.unit)})}</span><b>${o.qty} × ${baht(o.price)}</b></div><div><span class="mono">${t("hdTotal")}</span><b class="cbig">${baht(o.total)}</b></div>${o.play_when?`<div><span class="mono">${t("odWhen")}</span><b>${esc(o.play_when)}</b></div>`:""}</div>
+    ${o.note?`<p class="muted" style="white-space:pre-wrap;margin:0">${esc(o.note)}</p>`:""}
+    <div class="chips">${orderActions()}</div>
+    ${hirer && o.status==="done" ? (o.rating ? `<p><b>${t("odYourRating",{n:o.rating})}</b></p>` : `<form class="odrate" data-form="hire-rate"><span class="mono">${t("odRate")}</span><div class="rstars">${[1,2,3,4,5].map(n=>`<button type="button" class="rs" data-act="od-star" data-n="${n}" aria-label="${n}">★</button>`).join("")}</div><textarea class="inp" id="od-review" rows="2" maxlength="300" placeholder="${t("odReviewPh")}"></textarea><button class="btn small coral" type="submit">${t("odRateSend")}</button></form>`) : ""}
+    <p class="hint">🛡️ ${t("odSafety")}</p><button class="btn small ghost" data-act="od-report">${t("odReport")}</button>`; }
+function drawOrderSide(){ const el = $("#od-side"); if(el) el.innerHTML = orderSideHTML(); const f = $("#od-form"); if(f) f.hidden = ["declined","cancelled"].includes(OC.o.status); }
+views.order = function(){
+  if(S.booting) return views.loading(); if(!S.me) return views.needLogin();
+  const id = location.hash.slice(3); if(OC.id!==id){ startOrder(id); return views.loading(); }
+  if(OC.state==="loading") return views.loading();
+  if(OC.state==="gone") return `<div class="setup"><div class="card pop"><h2>${t("odNone")}</h2><button class="btn" data-go="orders">${t("odBack")}</button></div></div>`;
+  setTimeout(()=>drawOrderMsgs(true),0);
+  const closed = ["declined","cancelled"].includes(OC.o.status);
+  return `<div class="game-hero" style="padding-bottom:6px"><button class="back" data-go="orders">${t("odBack")}</button></div>
+    <div class="odwrap"><aside class="card odside" id="od-side">${orderSideHTML()}</aside>
+      <section class="card rm-chat odchat"><div id="od-msgs"></div>
+        <form class="chat-form" data-form="od-chat" id="od-form" ${closed?"hidden":""}><input type="file" id="od-file" accept="image/*" hidden><button class="btn" type="button" data-act="od-img" aria-label="${t("chatImg")}">📷</button><input class="inp" id="od-in" maxlength="1000" placeholder="${t("chatPh")}" autocomplete="off"><button class="btn coral" type="submit">${t("send")}</button></form>
+        ${closed?`<p class="muted" style="padding:10px">${t("odClosed")}</p>`:""}</section></div>`;
+};
+async function odUpload(file){ if(!/^image\//.test(file.type)){ toast(t("tNotImg")); return null; } const blob = await resizeImage(file,1600,false), path = `${S.me.id}/hire-${Date.now()}.jpg`;
+  const up = await sb.storage.from("media").upload(path, blob, {contentType:"image/jpeg"}); if(up.error) throw up.error; return path; }
+async function odSend(image, slip){ const inp = $("#od-in"), body = inp ? inp.value.trim() : ""; if(!body && !image) return;
+  if(inp) inp.value = ""; const { error } = await sb.rpc("hire_send",{p_order:OC.id,p_body:body,p_image:image||null,p_slip:!!slip});
+  if(error){ if(inp && body) inp.value = body; return toast(t("tFail")); }
+  const { data } = await sb.from("hire_messages").select("*").eq("order_id",OC.id).gt("id",OC.msgs.length?OC.msgs[OC.msgs.length-1].id:0).order("id");
+  (data||[]).forEach(m=>{ if(!OC.msgs.some(x=>x.id===m.id)) OC.msgs.push(m); }); drawOrderMsgs(true);
+  if(slip){ OC.o.status = "paid_claimed"; drawOrderSide(); } }
+document.addEventListener("change", async e => {
+  if(e.target.id==="cf-file"){ const f = e.target.files && e.target.files[0]; e.target.value = ""; cfAddPhoto(f); }
+  else if(e.target.id==="od-file"){ const f = e.target.files && e.target.files[0], slip = e.target.dataset.slip==="1"; e.target.value = ""; e.target.dataset.slip = ""; if(!f) return;
+    toast(t("chatSending")); try{ const path = await odUpload(f); if(path) await odSend(path, slip); }catch(err){ toast(t("tFail")); } }
+});
+document.addEventListener("submit", async e => { const f = e.target.dataset && e.target.dataset.form; if(!["comp","hire","od-chat","hire-report","comp-reject","hire-rate"].includes(f)) return; e.preventDefault(); e.stopImmediatePropagation();
+  if(f==="comp") compSubmit();
+  else if(f==="hire") hireSubmit();
+  else if(f==="od-chat") odSend(null,false);
+  else if(f==="hire-report"){ const r = val("hr-reason"); if((r||"").trim().length<3){ $("#hr-err").textContent = t("heFill"); return; } const { error } = await sb.rpc("hire_report",{p_order:OC.id,p_reason:r}); if(error) return toast(t("tFail")); S.dialog = null; renderDialog(); toast(t("odReported"),4000); }
+  else if(f==="comp-reject"){ const d = S.dialog; const { error } = await sb.rpc("admin_companion_decide",{p_user:d.id,p_status:d.st,p_reason:val("cr-reason")}); if(error) return toast(t("tFail")); S.dialog = null; renderDialog(); loadCompAdmin(); }
+  else if(f==="hire-rate"){ const n = OC.rate||0; if(!n) return toast(t("odRate")); const { error } = await sb.rpc("hire_rate",{p_order:OC.id,p_rating:n,p_review:val("od-review")}); if(error) return toast(t("tFail")); OC.o.rating = n; drawOrderSide(); toast(t("saved")); }
+}, true);
+document.addEventListener("click", async e => { const el = e.target.closest("[data-act]"); if(!el) return; const a = el.dataset.act, d = el.dataset;
+  if(a==="hr-filter"){ S.hrGame = d.v; rerender(); }
+  else if(a==="hire-open"){ if(!S.me) return gate("hrHire",()=>{}); if(!isReady(S.me)){ S.dialog={type:"finish",what:"hrHire"}; return renderDialog(); } if(!isAdult()) return toast(t("hrAdult"),4000); if(S.me.id===d.id) return; S.dialog = {type:"hire-form",id:d.id}; renderDialog(); }
+  else if(a==="comp-pause"){ const { error } = await sb.rpc("companion_pause",{p_on:d.on==="true"}); if(error) return toast(t("tFail")); toast(t("saved")); loadMyComp(); loadCompOf(S.me.id); loadComps(); }
+  else if(a==="cf-photo-add"){ const f = $("#cf-file"); if(f) f.click(); }
+  else if(a==="cf-photo-del"){ cfRead(); S.cf.photos.splice(+d.i,1); rerender(); }
+  else if(a==="cf-photo-first"){ cfRead(); const x = S.cf.photos.splice(+d.i,1)[0]; S.cf.photos.unshift(x); rerender(); }
+  else if(a==="od-img"){ const f = $("#od-file"); if(f){ f.dataset.slip = ""; f.click(); } }
+  else if(a==="od-slip"){ const f = $("#od-file"); if(f){ f.dataset.slip = "1"; f.click(); } }
+  else if(a==="od-decide" || a==="od-paid" || a==="od-finish" || a==="od-cancel"){ el.disabled = true;
+    const fn = {"od-decide":"hire_decide","od-paid":"hire_paid","od-finish":"hire_finish","od-cancel":"hire_cancel"}[a], args = {p_order:OC.id}; if(a==="od-decide"||a==="od-paid") args.p_ok = d.ok==="1";
+    const { error } = await sb.rpc(fn,args); if(error){ el.disabled = false; return toast(t("tFail")); }
+    const { data } = await sb.from("hire_orders").select("*").eq("id",OC.id).maybeSingle(); if(data){ OC.o = data; if(["accepted","paid_claimed","paid","done"].includes(data.status) && !OC.pay) loadPay(); } drawOrderSide(); const f = $("#od-form"); if(f) f.hidden = ["declined","cancelled"].includes(OC.o.status); }
+  else if(a==="od-star"){ OC.rate = +d.n; document.querySelectorAll(".rstars .rs").forEach((b,i)=>b.classList.toggle("on",i<OC.rate)); }
+  else if(a==="od-report"){ S.dialog = {type:"hire-report"}; renderDialog(); }
+  else if(a==="ca-approve"){ const { error } = await sb.rpc("admin_companion_decide",{p_user:d.id,p_status:"approved",p_reason:""}); if(error) return toast(t("tFail")); toast(t("saved")); loadCompAdmin(); }
+  else if(a==="ca-reject" || a==="ca-pause"){ S.dialog = {type:"comp-reject",id:d.id,st:a==="ca-pause"?"paused":"rejected"}; renderDialog(); }
+});
+
+/* admin */
+async function loadCompAdmin(){ const { data } = await sb.rpc("admin_companions"); if(S.admin) S.admin.comp = data || null; if(route()==="admin" && !S.dialog) rerender(); }
+function compAdminHTML(){ const A = S.admin && S.admin.comp; if(!A) return "";
+  const row = c => { const pv = c.private||{}; return `<div class="card cadm ${c.status==="pending"?"pend":""}"><div class="rm-row" style="align-items:flex-start"><button class="plink" data-go="u-${esc(c.username)}" style="gap:8px;align-items:center">${avatar(c,36)}<span><b>${esc(c.display_name)}</b> <span class="mono">@${esc(c.username)} · ${c.age||"–"}</span></span></button><span class="tag ${c.status==="approved"?"open":c.status==="rejected"?"full":""}">${t({approved:"hrApproved",pending:"hrPending",rejected:"hrRejected",paused:"hrPaused"}[c.status])}</span></div>
+    <div class="cpics sm">${(c.photos||[]).map(x=>`<button class="cpic" data-act="img-view" data-src="${esc(mediaURL(x))}"><img src="${esc(mediaURL(x))}" alt=""></button>`).join("")}</div>
+    <p style="margin:0"><b>${esc(c.headline)}</b> · ${baht(c.price)} ${perTxt(c.unit)} · ${esc(c.games.map(g=>GAMES[g]?GAMES[g].name:g).join(", "))}</p>${c.about?`<p class="muted" style="white-space:pre-wrap;margin:0">${esc(c.about)}</p>`:""}
+    <p class="mono" style="margin:0">🔒 ${esc(pv.first_name||"")} ${esc(pv.last_name||"")} · ${esc(pv.phone||"")} · ${esc(pv.email||"")} · PromptPay ${esc(pv.promptpay||"")}</p>
+    <div class="chips">${c.status!=="approved"?`<button class="btn small coral" data-act="ca-approve" data-id="${c.user_id}">${t("adApprove")}</button>`:""}${c.status!=="rejected"?`<button class="btn small" data-act="ca-reject" data-id="${c.user_id}">${t("adReject")}</button>`:""}${c.status==="approved"?`<button class="btn small ghost" data-act="ca-pause" data-id="${c.user_id}">${t("adPause")}</button>`:""}</div></div>`; };
+  return `<section class="block"><div class="head"><h2 style="font-size:20px">🎮 ${t("adComp")}</h2><span class="mono">${t("adCompN",{a:A.orders,b:A.paid})}</span></div>
+    ${A.companions.length?`<div class="grid g2">${A.companions.map(row).join("")}</div>`:`<p class="muted">–</p>`}
+    ${A.reports.length?`<h3 style="margin-top:18px">${t("adHireRep")}</h3><div class="card" style="padding:0;overflow-x:auto"><table class="tbl"><tbody>${A.reports.map(o=>`<tr><td>@${esc(o.hirer)} → @${esc(o.comp)}</td><td>${baht(o.total)} · ${t("odSt_"+o.status)}</td><td style="white-space:pre-wrap">${esc(o.report)}</td><td><button class="btn small" data-go="o-${o.id}">${t("adOpenOrder")}</button></td></tr>`).join("")}</tbody></table></div>`:""}</section>`; }
+
+/* ---------- daily login reward ---------- */
+async function loadLogin(){ if(!sb || !S.me) return; const { data } = await sb.rpc("login_state"); if(!data) return; S.login = data;
+  const key = "gz.loginPop."+S.me.id;
+  if(!data.claimed && lsGet(key)!==data.today && !S.dialog && isReady(S.me) && route()!=="setup"){ lsSet(key,data.today); S.dialog = {type:"login-reward"}; renderDialog(); }
+  if(route()==="event") rerender(); }
+function loginDialog(){ const L = S.login; if(!L) return `<div class="dialog"><p class="mono">${t("loading")}</p></div>`;
+  const done = d => L.claimed ? d <= L.day : d < L.day, today = d => !L.claimed && d===L.day;
+  return `<div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><span class="mono">GZ POINT</span><h2 id="dlg-t">🎁 ${t("lgTitle")}</h2><p class="muted">${t("lgSub")}</p>
+    <div class="lg-grid">${L.rewards.map((a,i)=>{ const d = i+1; return `<div class="lg-day ${done(d)?"done":""} ${today(d)?"today":""} ${d===7?"big":""}"><span class="mono">${t("lgDay",{n:d})}</span><b>+${a}</b><span class="lg-ico">${done(d)?"✓":d===7?"🏆":"GZ"}</span></div>`; }).join("")}</div>
+    <div class="dialog-actions"><button class="btn ghost" data-act="close">${L.claimed?t("close"):t("lgLater")}</button>${L.claimed?`<span class="muted" style="align-self:center">${t("lgDone",{n:L.rewards[L.day%7]})}</span>`:`<button class="btn coral" data-act="login-claim">${t("lgClaim",{n:L.amount})}</button>`}</div></div>`; }
+function loginCardHTML(){ if(!S.me || !S.login || S.login.claimed) return ""; return `<div class="banner" style="margin:0 0 18px"><span>🎁 ${t("lgCta")} (+${S.login.amount} GZ)</span><button class="btn small coral" data-act="login-open">${t("lgClaim",{n:S.login.amount})}</button></div>`; }
+document.addEventListener("click", async e => { const el = e.target.closest("[data-act]"); if(!el) return; const a = el.dataset.act;
+  if(a==="chat-img"){ const f = $("#chat-file"); if(f) f.click(); }
+  else if(a==="img-view"){ S.dialog = {type:"img", src: el.dataset.src}; renderDialog(); }
+  else if(a==="login-open"){ S.menu = false; drawNav(); S.dialog = {type:"login-reward"}; renderDialog(); if(!S.login) loadLogin(); }
+  else if(a==="login-claim"){ el.disabled = true; const { data, error } = await sb.rpc("login_claim");
+    if(error){ el.disabled = false; if(/already/.test(error.message)){ await loadLogin(); renderDialog(); return; } return toast(t("tFail")); }
+    toast(t("lgGot",{n:data.amount}),5000); coinRaw = ""; await loadLogin(); renderDialog(); if(route()==="event") loadEvent(); }
+});
 
 /* ---------- time text ---------- */
 function sinceText(ts){ const m = Math.floor((Date.now()-new Date(ts))/60000); return m<1 ? "" : m<60 ? t("minN",{n:m}) : t("hrN",{n:Math.floor(m/60)}); }
@@ -1439,7 +1792,7 @@ function visitsHTML(v){
 /* ---------- admin: every account on the site ---------- */
 async function loadAdmin(){
   const [st,us,rp,vs,qk,cn] = await Promise.all([sb.rpc("admin_stats"), sb.rpc("admin_profiles"), sb.rpc("admin_reports"), sb.rpc("admin_visits"), sb.rpc("admin_quick"), sb.rpc("admin_coin")]);
-  S.admin = {stats:st.data||{},users:us.data||[],reports:rp.data||[],visits:vs.data||null,quick:qk.data||null,coin:cn.data||null}; if(route()==="admin") render();
+  S.admin = {stats:st.data||{},users:us.data||[],reports:rp.data||[],visits:vs.data||null,quick:qk.data||null,coin:cn.data||null}; loadCompAdmin(); if(route()==="admin") render();
 }
 function adminRows(){
   const q = (val("ad-q")||"").toLowerCase();
@@ -1455,6 +1808,7 @@ views.admin = function(){
   const s = S.admin.stats, tile = (n,l) => `<div class="card"><b style="font-size:26px">${n??0}</b><div class="mono">${l}</div></div>`;
   return `<div class="game-hero"><h1>${t("adTitle")}</h1><div class="chips"><button class="btn small" data-act="admin-refresh">${t("refresh")}</button></div></div>
     <section class="block"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">${tile(s.users,t("adUsers"))}${tile(s.today,t("adToday"))}${tile(s.rooms,t("adRooms"))}${tile(s.messages,t("adMsgs"))}${tile(s.stories,t("stStories"))}${tile(s.searching,t("adSearching"))}</div></section>
+    ${compAdminHTML()}
     ${coinAdminHTML()}
     ${quickAdminHTML()}
     ${visitsHTML(S.admin.visits)}
@@ -1490,7 +1844,7 @@ function evCountdown(){
   el.innerHTML = parts.map(([n,k])=>`<div class="cd"><b>${String(n).padStart(2,"0")}</b><span class="mono">${t(k)}</span></div>`).join("");
 }
 setInterval(evCountdown,1000);
-views.event = function(){ if(!S.coin){ loadEvent(); return views.loading(); } return popEventCard()+dailyHTML()+`<div style="border-top:2px dashed var(--line);margin-top:34px;padding-top:8px"></div>`+coinHTML(); };
+views.event = function(){ if(!S.coin){ loadEvent(); return views.loading(); } return loginCardHTML()+popEventCard()+dailyHTML()+`<div style="border-top:2px dashed var(--line);margin-top:34px;padding-top:8px"></div>`+coinHTML(); };
 async function submitEvent(){
   const n = val("ev-num"), err = $("#ev-err"), btn = $("#ev-go");
   if(!/^[0-9]{4}$/.test(n)) return err.textContent = t("evBad");
@@ -1879,6 +2233,11 @@ function renderDialog(){
   } else if(d.type==="report"){ inner = reportDialog(d);
   } else if(d.type==="rate"){ inner = rateDialog(d);
   } else if(d.type==="settings"){ inner = settingsDialog();
+  } else if(d.type==="login-reward"){ inner = loginDialog();
+  } else if(d.type==="hire-form"){ inner = hireFormDialog(d);
+  } else if(d.type==="hire-report"){ inner = hireReportDialog(d);
+  } else if(d.type==="comp-reject"){ inner = compRejectDialog(d);
+  } else if(d.type==="img"){ inner = `<div class="dialog imgview" role="dialog" aria-modal="true"><img src="${esc(d.src)}" alt=""><div class="dialog-actions"><a class="btn ghost" href="${esc(d.src)}" target="_blank" rel="noopener">↗</a><button class="btn coral" data-act="close">${t("close")}</button></div></div>`;
   } else if(d.type==="edit"){ const [title,body] = editForm(d);
     inner = wrap(esc(title),`<form data-form="edit">${body}<p class="err" id="e-err" role="alert"></p><div class="dialog-actions"><button class="btn ghost" type="button" data-act="close">${t("cancel")}</button><button class="btn coral" type="submit">${t("save")}</button></div></form>`,"wide");
   } else if(d.type==="story-new"){
@@ -2836,7 +3195,7 @@ function render(){
   if(r!=="profile" && r!=="user") S.arranging=false;
   $("#view").innerHTML = views[r]();
   $("#foot").innerHTML = esc(t("foot"))+` · <button class="plink" data-go="privacy" style="text-decoration:underline">${t("privacyP")}</button> · <button class="plink" data-go="terms" style="text-decoration:underline">${t("termsP")}</button>`;
-  drawDock(); drawSide();
+  drawDock(); drawSide(); drawLSide();
   $("#lang-root").innerHTML = r==="home" ? `<div class="lang" role="group" aria-label="Language">${LANGS.map(([k,l])=>`<button data-act="lang" data-val="${k}" aria-pressed="${S.lang===k}">${l}</button>`).join("")}</div>` : "";
 }
 function drawNav(){ const q = $("#q"), v = q ? q.value : "", f = q && document.activeElement===q; $("#nav").innerHTML = navHTML(); const n = $("#q"); if(n){ n.value = v; if(f) n.focus(); } }
@@ -3219,7 +3578,7 @@ document.addEventListener("keyup", e => { if(e.key===" " || e.key==="Enter") pop
 document.addEventListener("input", e => { if(e.target.id!=="pw-search") return; const q = e.target.value.trim().toLowerCase(); document.querySelectorAll("#pw-clist button").forEach(b=>{ b.hidden = !!q && !b.dataset.n.includes(q); }); });
 window.addEventListener("pagehide", () => { if(POP.pend) popFlush(); });
 
-window.addEventListener("hashchange", () => { if(route()!=="pop") stopPop(); if(route()!=="quick" && Q.st!=="idle") qLeave(); S.menu=false; S.dialog=null; renderDialog(); render(); window.scrollTo(0,0); if(["home","rooms",...ROOM_GAMES].includes(route())) loadVRooms(); if(route()==="event") loadEvent(); if(route()==="parties") loadParties(); if(route()==="news") loadNews(); if(route()==="tournament") loadTour(); });
+window.addEventListener("hashchange", () => { if(route()!=="pop") stopPop(); if(route()!=="order") stopOrder(); if(["hire","home"].includes(route())) loadComps(); if(route()==="orders") loadOrders(); if(route()==="hire-join") loadMyComp(); if(route()!=="quick" && Q.st!=="idle") qLeave(); S.menu=false; S.dialog=null; renderDialog(); render(); window.scrollTo(0,0); if(["home","rooms",...ROOM_GAMES].includes(route())) loadVRooms(); if(route()==="event") loadEvent(); if(route()==="parties") loadParties(); if(route()==="news") loadNews(); if(route()==="tournament") loadTour(); });
 
 /* ---------- boot ---------- */
 applyTheme();
