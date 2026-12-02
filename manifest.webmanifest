@@ -8,7 +8,59 @@
   "background_color": "#F3EADB",
   "theme_color": "#3B2F2F",
   "icons": [
-    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "id": "/",
+  "lang": "th",
+  "categories": [
+    "games",
+    "social",
+    "entertainment"
+  ],
+  "shortcuts": [
+    {
+      "name": "Quick match",
+      "short_name": "Quick match",
+      "url": "/#quick",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "ห้อง / Rooms",
+      "short_name": "Rooms",
+      "url": "/#rooms",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "จ้างเพื่อนเล่น / Hire a buddy",
+      "short_name": "Hire",
+      "url": "/#hire",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }

@@ -1,0 +1,20 @@
+{
+  "name": "gamezone-desktop",
+  "productName": "GameZone",
+  "version": "1.0.0",
+  "description": "GameZone - find friends to play games with",
+  "author": "GameZone",
+  "homepage": "https://joingamezone.com",
+  "main": "main.js",
+  "scripts": { "dist": "electron-builder --win nsis --x64" },
+  "build": {
+    "appId": "com.joingamezone.desktop",
+    "productName": "GameZone",
+    "copyright": "GameZone",
+    "files": ["main.js", "preload.js", "offline.html", "build/icon.png"],
+    "directories": { "output": "dist" },
+    "win": { "icon": "build/icon.ico", "signAndEditExecutable": false, "artifactName": "GameZone-Setup.${ext}" },
+    "nsis": { "oneClick": true, "perMachine": false, "createDesktopShortcut": true, "createStartMenuShortcut": true, "shortcutName": "GameZone", "installerIcon": "build/icon.ico", "uninstallerIcon": "build/icon.ico", "runAfterFinish": true }
+  },
+  "devDependencies": { "electron": "33.2.1", "electron-builder": "25.1.8" }
+}
