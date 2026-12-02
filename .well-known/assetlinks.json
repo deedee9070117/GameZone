@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.joingamezone.app",
+        "sha256_cert_fingerprints": ["AB:1C:82:83:A6:08:97:49:DC:50:40:6F:80:41:92:36:2A:E3:D4:04:32:A7:CA:C2:66:19:FD:20:5D:22:DE:67"]
+      }
+    }]

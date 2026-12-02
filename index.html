@@ -2884,7 +2884,7 @@ document.addEventListener("submit", async e => {
 const IN_DESKTOP = !!window.gzDesktop || /GameZoneDesktop/.test(navigator.userAgent);
 (()=>{ const q = new URLSearchParams(location.search).get("app"); if(q) lsSet("gz.inapp", q); if(document.referrer.startsWith("android-app://")) lsSet("gz.inapp","android"); })();
 const IN_APP = IN_DESKTOP || (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || !!navigator.standalone || (lsGet("gz.inapp")==="android" && /Android/i.test(navigator.userAgent) && window.matchMedia && !matchMedia("(display-mode: browser)").matches);
-const APP_DL = { win:"/app/GameZone-Setup.exe", apk:"" };
+const APP_DL = { win:"/app/GameZone-Setup.exe", apk:"/app/GameZone.apk" };
 const APP = { prompt:null, installed:false };
 const PLAT = /Android/i.test(navigator.userAgent) ? "android" : (/iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints>1)) ? "ios" : /Windows/.test(navigator.userAgent) ? "win" : "other";
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); APP.prompt = e; if(route()==="app") rerender(); });
@@ -2893,7 +2893,7 @@ views.app = function(){
   const card = (id, icon, title, body) => `<div class="apcard ${PLAT===id||(id==="browser"&&PLAT==="other")?"me":""}">${PLAT===id||(id==="browser"&&PLAT==="other")?`<span class="tag" style="align-self:flex-start">${t("apForYou")}</span>`:""}<h3><i>${icon}</i>${title}</h3>${body}</div>`;
   const installBtn = APP.installed ? `<p><b>${t("apInstalled")}</b></p>` : APP.prompt ? `<button class="btn coral" data-act="app-install">⬇️ ${t("apInstall")}</button>` : `<p class="hint">${t("apInstallHow")}</p>`;
   const cards = {
-    android: card("android","🤖",t("apAndroid"), `<p>${t("apAndroidSub")}</p>` + (APP_DL.apk ? `<a class="btn coral" href="${APP_DL.apk}" download>⬇️ ${t("apApk")}</a><p class="hint">${t("apApkHow")}</p>` : `<p class="hint">${t("apSoon")}</p>${PLAT==="android"?installBtn:""}`)),
+    android: card("android","🤖",t("apAndroid"), `<p>${t("apAndroidSub")}</p>` + (APP_DL.apk ? `<a class="btn coral" href="${APP_DL.apk}" download>⬇️ ${t("apApk")}</a><p class="hint">${t("apApkHow")}</p><p class="mono" style="font-size:12px">Android 7+ · 2 MB</p>` : `<p class="hint">${t("apSoon")}</p>${PLAT==="android"?installBtn:""}`)),
     ios: card("ios","🍎",t("apIos"), `<p>${t("apIosSub")}</p><ol><li>${t("apIos1")}</li><li>${t("apIos2")}</li><li>${t("apIos3")}</li></ol>`),
     win: card("win","🪟",t("apWin"), `<p>${t("apWinSub")}</p><a class="btn coral" href="${APP_DL.win}" download>⬇️ ${t("apExe")}</a><p class="hint">${t("apExeHow")}</p><p class="mono" style="font-size:12px">Windows 10 / 11 · 64-bit · 78 MB</p>`),
     browser: card("browser","💻",t("apBrowser"), `<p>${t("apBrowserSub")}</p>${installBtn}`)
