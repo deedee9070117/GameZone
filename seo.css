@@ -1,0 +1,17 @@
+:root{--paper:#F3EADB;--card:#FBF6EC;--ink:#3B2F2F;--soft:#7A6A62;--coral:#EF7A5E;--mustard:#E2B04A;--nav:#3B2F2F}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans Thai","IBM Plex Sans","Leelawadee UI","Noto Sans Thai",system-ui,sans-serif;line-height:1.65}
+a{color:inherit}.w{max-width:960px;margin:0 auto;padding:0 18px}
+header{background:var(--nav);margin:14px auto 0;border-radius:18px;display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+header .logo{font-family:"Bowlby One","Arial Black",sans-serif;color:#F3EADB;text-decoration:none;font-size:19px;text-shadow:2px 2px 0 var(--coral);padding:4px 8px}
+header nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}header nav a{color:#D8CABB;text-decoration:none;font-size:14px;padding:6px 10px;border-radius:9px}header nav a:hover,header nav a[aria-current]{background:#55453F;color:#F3EADB}
+.btn{display:inline-block;background:var(--coral);color:#fff;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}.btn.ghost{background:var(--card);color:var(--ink)}
+.hero{padding:46px 0 18px}.hero .eb{font-family:"IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--soft)}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.15;margin:8px 0 12px}h2{font-size:26px;margin:34px 0 10px}
+.lead{font-size:19px;color:#5B4B45;max-width:720px}.ctas{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 8px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:18px 20px;margin:18px 0}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:10px}
+.room{display:block;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:12px 14px;text-decoration:none}.room b{display:block}.room span{font-size:13px;color:var(--soft)}
+ol{padding-left:22px}li{margin:6px 0}details{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:12px 16px;margin:10px 0}summary{font-weight:700;cursor:pointer}
+footer{margin:46px 0 30px;font-size:14px;color:var(--soft)}footer nav{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:8px}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--soft)}
+@media (max-width:700px){header nav{flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}header nav a{white-space:nowrap}}

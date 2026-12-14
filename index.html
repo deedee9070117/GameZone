@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GameZone – หาเพื่อนเล่นเกม Valorant, RoV, Roblox | Find friends to play with</title>
 <meta name="description" content="GameZone เว็บหาเพื่อนเล่นเกม หาตี้ Valorant, RoV และ Roblox จับคู่ตามแรงค์ ตำแหน่ง และนิสัย มีห้องแชทและห้องเสียงในตัว Find teammates by rank, role and vibe.">
 <link rel="canonical" href="https://joingamezone.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"GameZone","alternateName":"GameZone หาเพื่อนเล่นเกม","url":"https://joingamezone.com/","inLanguage":"th","description":"เว็บหาเพื่อนเล่นเกมและหาตี้ Valorant, RoV และ Roblox สำหรับคนไทย"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"GameZone","url":"https://joingamezone.com/","logo":"https://joingamezone.com/icon-512.png"}</script>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <meta name="theme-color" content="#3B2F2F">
@@ -157,6 +159,7 @@ body.ov .wrap{max-width:none;padding:0;margin:0}
 .ovc .qr{display:flex;gap:14px;align-items:center}.ovc .qr #ov-qr{width:120px;height:120px;background:#fff;border:2px solid var(--ink);border-radius:10px;flex:none;padding:4px}
 .ovc .qr #ov-qr svg{width:100%;height:100%}
 .ovc .sq-row{padding:6px 8px}
+.foot-links{font-size:13px}.foot-links a{color:inherit}
 .modes-more{margin-top:12px;background:none;border:2px dashed var(--ink-soft);border-radius:12px;padding:9px 16px;font-weight:600;color:var(--ink);width:100%}.modes-more:hover{border-style:solid;background:var(--card)}
 .mode b{font-weight:600} .mode span{font-size:13.5px;color:var(--ink-soft)}
 .mode[aria-pressed="true"]{background:var(--ink);color:var(--paper)} .mode[aria-pressed="true"] span{color:#D8CABB}
@@ -575,7 +578,7 @@ button.dock:hover{background:var(--field)}
   <main id="view"></main>
   <footer><p id="foot"></p></footer>
 </div>
-<noscript><div class="wrap"><h1>GameZone – หาเพื่อนเล่นเกม</h1><p>เว็บหาเพื่อนเล่นเกมและหาตี้สำหรับ Valorant, RoV และ Roblox จับคู่ตามแรงค์ ตำแหน่ง อายุ และนิสัยการเล่น สร้างห้อง แชท และคุยเสียงได้ในเว็บ Find friends and teammates for Valorant, RoV and Roblox.</p></div></noscript>
+<noscript><div class="wrap"><h1>GameZone – หาเพื่อนเล่นเกม</h1><p>เว็บหาเพื่อนเล่นเกมและหาตี้สำหรับ Valorant, RoV และ Roblox จับคู่ตามแรงค์ ตำแหน่ง อายุ และนิสัยการเล่น สร้างห้อง แชท และคุยเสียงได้ในเว็บ Find friends and teammates for Valorant, RoV and Roblox.</p><p><a href="/valorant/">หาเพื่อนเล่น Valorant</a> · <a href="/rov/">หาเพื่อนเล่น RoV</a> · <a href="/roblox/">หาเพื่อนเล่น Roblox</a> · <a href="/party/">หาตี้ล่วงหน้า</a> · <a href="/quick-match/">จับคู่ด่วน</a> · <a href="/tournament/">ทัวร์นาเมนต์</a> · <a href="/hire/">จ้างเพื่อนเล่นเกม</a> · <a href="/streamer/">สำหรับสตรีมเมอร์</a></p></div></noscript>
 <div id="lang-root"></div>
 <div id="dialog-root"></div>
 <input type="file" id="story-file" accept="image/*,video/mp4,video/webm,video/quicktime" hidden>
@@ -3489,7 +3492,7 @@ function render(){
   if(r!=="profile" && r!=="user") S.arranging=false;
   document.body.classList.toggle("ov", r==="overlay");
   $("#view").innerHTML = views[r]();
-  $("#foot").innerHTML = esc(t("foot"))+(IN_APP?"":` · <button class="plink" data-go="app" style="text-decoration:underline">📲 ${t("apNav")}</button>`)+` · <button class="plink" data-go="privacy" style="text-decoration:underline">${t("privacyP")}</button> · <button class="plink" data-go="terms" style="text-decoration:underline">${t("termsP")}</button>`;
+  $("#foot").innerHTML = esc(t("foot"))+(IN_APP?"":` · <button class="plink" data-go="app" style="text-decoration:underline">📲 ${t("apNav")}</button>`)+`<br><span class="foot-links"><a href="/valorant/">หาเพื่อนเล่น Valorant</a> · <a href="/rov/">หาเพื่อนเล่น RoV</a> · <a href="/roblox/">หาเพื่อนเล่น Roblox</a> · <a href="/party/">หาตี้ล่วงหน้า</a> · <a href="/streamer/">สำหรับสตรีมเมอร์</a></span><br>`+` <button class="plink" data-go="privacy" style="text-decoration:underline">${t("privacyP")}</button> · <button class="plink" data-go="terms" style="text-decoration:underline">${t("termsP")}</button>`;
   drawDock(); drawSide(); drawLSide();
   $("#lang-root").innerHTML = r==="home" ? `<div class="lang" role="group" aria-label="Language">${LANGS.map(([k,l])=>`<button data-act="lang" data-val="${k}" aria-pressed="${S.lang===k}">${l}</button>`).join("")}</div>` : "";
 }

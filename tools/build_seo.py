@@ -1,0 +1,185 @@
+# Builds the static, Google-readable landing pages (/valorant/, /rov/, ...) from the data below.
+# Run: python3 tools/build_seo.py   (writes <slug>/index.html, seo.css and sitemap.xml)
+import json, os, datetime, html
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = "https://joingamezone.com"
+SB_URL = "https://eqmwmzdpqhtsstnusqub.supabase.co"
+SB_KEY = "sb_publishable_m-OUc5846sp8OiHqmytqyQ_KPpkd5cx"  # public key, same one the site ships
+TODAY = datetime.date.today().isoformat()
+NAV = [("valorant","หาเพื่อนเล่น Valorant"),("rov","หาเพื่อนเล่น RoV"),("roblox","หาเพื่อนเล่น Roblox"),("party","หาตี้ล่วงหน้า"),("quick-match","จับคู่ด่วน"),("tournament","ทัวร์นาเมนต์"),("hire","จ้างเพื่อนเล่นเกม"),("streamer","สำหรับสตรีมเมอร์")]
+
+PAGES = [
+ dict(slug="valorant", game="valorant", app="#valorant",
+  title="หาเพื่อนเล่น Valorant หาตี้วาโล ไต่แรงค์ คอลไทย | GameZone",
+  desc="หาเพื่อนเล่น Valorant หาตี้วาโลตามแรงค์ ตำแหน่ง และนิสัย เปิดห้องหาตี้ Competitive, Unrated, Premier, Swiftplay พร้อมห้องเสียงคอลไทยในเว็บ ใช้ฟรี",
+  h1="หาเพื่อนเล่น Valorant", lead="หาตี้วาโลที่แรงค์ใกล้กัน ตำแหน่งครบ นิสัยเข้ากัน แล้วคุยเสียงกันในเว็บได้เลย ไม่ต้องลงโปรแกรมเพิ่ม",
+  cta="เปิดหน้า Valorant",
+  body=[("หาตี้ Valorant บน GameZone ยังไง",
+     "<ol><li><b>สมัครฟรีและใส่แรงค์ของคุณ</b> ใส่ชื่อในเกม (ชื่อ#แท็ก) แรงค์ ตำแหน่งที่ถนัด เช่น Duelist, Controller, Initiator, Sentinel และสไตล์การเล่น</li><li><b>เลือกโหมด</b> Competitive (Ranked), Unrated, Swiftplay, Premier, Spike Rush, Deathmatch หรือ Custom</li><li><b>เข้าห้องที่เปิดอยู่ หรือสร้างห้องเอง</b> ตั้งช่วงแรงค์ ตำแหน่งที่ขาด อายุ และนิสัยที่อยากได้ แล้วรอคนเข้า</li><li><b>คุยเสียงในห้อง แล้วแอดกันในเกม</b> ห้องเสียงตัดเสียงรบกวนให้ มีช่องแปะโค้ดปาร์ตี้ในเกม</li></ol>"),
+    ("ทำไมหาตี้ผ่านเว็บดีกว่าโซโล่คิว",
+     "<p>โซโล่คิวมักเจอเพื่อนร่วมทีมที่ไม่คุย ไม่คอล หรือ toxic การหาตี้ล่วงหน้าทำให้รู้ตั้งแต่ก่อนเล่นว่าเพื่อนแรงค์อะไร เล่นตำแหน่งไหน เปิดไมค์ไหม และตั้งใจเล่นแค่ไหน บน GameZone ทุกคนมีโปรไฟล์ที่บอกแรงค์ ตำแหน่ง ช่วงเวลาที่เล่น และสไตล์การเล่น เลือกคนที่เข้ากับคุณได้ก่อนเข้าเกม</p>"),
+    ("เลือกเพื่อนร่วมทีมตามแรงค์",
+     "<p>Valorant มีแรงค์ Iron, Bronze, Silver, Gold, Platinum, Diamond, Ascendant, Immortal และ Radiant การเล่น Competitive กับเพื่อนต้องอยู่ในช่วงแรงค์ที่เกมอนุญาต ห้องบน GameZone ตั้งช่วงแรงค์ได้ ระบบเช็กแรงค์จากโปรไฟล์ให้ก่อนเข้าห้อง ถ้าอยากเล่นชิลๆ ไม่สนแรงค์ ลองโหมด Unrated หรือ Swiftplay</p>"),
+    ("ไม่มีคนออนไลน์ตอนนี้? ตั้งประกาศหาตี้ล่วงหน้า",
+     "<p>ตั้งประกาศว่าจะเล่นคืนนี้หรือพรุ่งนี้กี่โมง ต้องการตำแหน่งไหน แรงค์ไหน คนอื่นกดขอเข้าตี้ได้ตลอด คุณได้แจ้งเตือนในมือถือ และก่อนเวลาเล่น 15 นาที ระบบเปิดห้องพร้อมห้องเสียงให้ทั้งตี้อัตโนมัติ</p>")],
+  faq=[("หาเพื่อนเล่น Valorant ที่ไหนดี","GameZone เป็นเว็บหาเพื่อนเล่นเกมสำหรับคนไทย เลือกเพื่อนตามแรงค์ ตำแหน่ง และนิสัยได้ มีห้องแชทและห้องเสียงในตัว ใช้ฟรี"),
+       ("ต้องเสียเงินไหม","ไม่ต้อง สมัครและใช้หาตี้ได้ฟรีทั้งหมด"),
+       ("เด็กอายุต่ำกว่า 18 ใช้ได้ไหม","ใช้ได้ตั้งแต่ 13 ปีขึ้นไป ระบบแยกผู้เล่นอายุต่ำกว่า 18 ปีกับผู้ใหญ่ออกจากกันอัตโนมัติ"),
+       ("ต้องลงโปรแกรมไหม","ไม่ต้อง ใช้ผ่านเว็บเบราว์เซอร์ได้เลยทั้งมือถือและคอม หรือโหลดแอป Android และโปรแกรม Windows ได้"),
+       ("คุยเสียงกับเพื่อนในเว็บได้ไหม","ได้ ทุกห้องมีห้องเสียงพร้อมระบบตัดเสียงรบกวน ไม่ต้องใช้ Discord")]),
+ dict(slug="rov", game="rov", app="#rov",
+  title="หาเพื่อนเล่น RoV หาตี้ ROV ลงแรงค์ 5 คน | GameZone",
+  desc="หาเพื่อนเล่น RoV หาตี้ ROV ลงแรงค์ตามดาวและตำแหน่ง Dark Slayer, Abyssal, Mid, Support, Jungle เปิดห้องหาตี้พร้อมห้องเสียงในเว็บ ใช้ฟรี",
+  h1="หาเพื่อนเล่น RoV", lead="หาตี้ RoV ที่ตำแหน่งครบ แรงค์ใกล้กัน ลงแรงค์ด้วยกันไม่ต้องสุ่มเจอคนไม่เล่นตามเลน",
+  cta="เปิดหน้า RoV",
+  body=[("หาตี้ RoV บน GameZone ยังไง",
+     "<ol><li><b>สมัครฟรีแล้วใส่แรงค์กับตำแหน่ง</b> ตำแหน่งหลักเช่น Dark Slayer Lane, Abyssal Dragon Lane, Mid Lane, Jungle และ Roam / Support</li><li><b>เลือกโหมด</b> Ranked Match, Normal Match หรือโหมดอื่นในเกม</li><li><b>เข้าห้องหรือสร้างห้องเอง</b> บอกได้ว่ายังขาดตำแหน่งไหน ตั้งช่วงแรงค์ อายุ และนิสัยที่อยากได้</li><li><b>คุยเสียงในห้อง แล้วชวนเข้าเกม</b> แลกชื่อในเกมกันในห้องได้เลย</li></ol>"),
+    ("ทำไมลงแรงค์กับตี้ดีกว่าสุ่ม",
+     "<p>ปัญหาที่เจอบ่อยในการสุ่มคือแย่งเลน ไม่มีคนเล่น Support หรือเจอคนเล่นไม่ตามแผน การหาตี้ 5 คนที่ตกลงตำแหน่งกันก่อนช่วยให้ชนะง่ายขึ้นและเล่นสนุกกว่า บน GameZone ห้องบอกตำแหน่งที่ยังว่างไว้ชัดเจน คนที่เข้ามาจะรู้ทันทีว่าต้องเล่นตำแหน่งไหน</p>"),
+    ("เลือกเพื่อนตามแรงค์ RoV",
+     "<p>บน GameZone แรงค์ RoV แบ่งเป็น Bronze, Silver, Gold, Platinum, Diamond, Commander และ Conqueror ห้องตั้งช่วงแรงค์ได้ ระบบเช็กแรงค์จากโปรไฟล์ก่อนเข้าห้อง จะเก็บดาวจริงจังหรือเล่นชิลๆ ก็เลือกห้องให้ตรงกับที่ต้องการได้</p>"),
+    ("อยากเล่นตอนเย็น แต่ตอนนี้ยังไม่มีใคร",
+     "<p>ตั้งประกาศหาตี้ล่วงหน้าไว้ได้ บอกเวลา ตำแหน่ง และแรงค์ที่ต้องการ คนที่สนใจกดขอเข้าตี้ แล้วคุณได้แจ้งเตือนในมือถือ ก่อนเวลาเล่น 15 นาทีระบบเปิดห้องเสียงให้ทั้งตี้</p>")],
+  faq=[("หาเพื่อนเล่น RoV ที่ไหนดี","GameZone เป็นเว็บหาตี้ RoV สำหรับคนไทย เลือกเพื่อนตามแรงค์ ตำแหน่ง และนิสัยได้ มีห้องแชทและห้องเสียง ใช้ฟรี"),
+       ("หาตี้ 5 คนลงแรงค์ได้ไหม","ได้ สร้างห้อง 5 คนแล้วบอกตำแหน่งที่ยังขาด หรือเข้าห้องที่มีคนเปิดรอไว้"),
+       ("ต้องเสียเงินไหม","ไม่ต้อง ใช้ฟรีทั้งหมด"),
+       ("ใช้ในมือถือได้ไหม","ได้ ใช้ผ่านเบราว์เซอร์ในมือถือ หรือโหลดแอป Android ได้ที่หน้าดาวน์โหลดแอป")]),
+ dict(slug="roblox", game="roblox", app="#roblox",
+  title="หาเพื่อนเล่น Roblox หาคนเล่นแมพด้วย Blox Fruits, Doors และแมพสยองขวัญ | GameZone",
+  desc="หาเพื่อนเล่น Roblox หาคนเล่นแมพเดียวกัน Blox Fruits, Doors, แมพสยองขวัญ ใส่ลิงก์แมพแล้วชวนเพื่อนเข้าห้องเสียงในเว็บ ใช้ฟรี",
+  h1="หาเพื่อนเล่น Roblox", lead="หาคนเล่นแมพเดียวกัน ฟาร์มด้วยกัน หรือเล่นแมพสยองขวัญเป็นทีม ใส่ลิงก์แมพแล้วชวนเข้าห้องได้ทันที",
+  cta="เปิดหน้า Roblox",
+  body=[("หาเพื่อนเล่น Roblox บน GameZone ยังไง",
+     "<ol><li><b>สมัครฟรีแล้วใส่ชื่อผู้ใช้ Roblox</b> เพื่อนในห้องจะแอดคุณใน Roblox ได้เลย</li><li><b>เลือกแมพ</b> เช่น Blox Fruits, Doors, Brookhaven, Grow a Garden หรือแมพไหนก็ได้ ใส่ลิงก์แมพจากเว็บหรือแอป Roblox ระบบดึงชื่อแมพให้อัตโนมัติ</li><li><b>เข้าห้องหรือสร้างห้องเอง</b> บอกว่าจะเล่นแบบไหน ฟาร์ม เคลียร์ด่าน หรือเล่นชิลๆ</li><li><b>คุยเสียงในห้องระหว่างเล่น</b> ไม่ต้องใช้แอปอื่น</li></ol>"),
+    ("ปลอดภัยสำหรับผู้เล่นอายุน้อย",
+     "<p>ผู้เล่น Roblox หลายคนอายุยังน้อย GameZone ให้ใช้ได้ตั้งแต่ 13 ปีขึ้นไป และแยกผู้เล่นอายุต่ำกว่า 18 ปีกับผู้ใหญ่ออกจากกันในห้องอัตโนมัติ มีปุ่มรายงานและบล็อกผู้เล่นทุกที่ ไม่ควรให้รหัสผ่านหรือข้อมูลส่วนตัวกับใคร</p>"),
+    ("ตั้งประกาศชวนเพื่อนเล่นล่วงหน้า",
+     "<p>อยากเล่นแมพสยองขวัญคืนนี้ 4 คน ตั้งประกาศบอกเวลาและแมพไว้ได้ คนที่สนใจกดขอเข้าตี้ คุณได้แจ้งเตือน และระบบเปิดห้องให้ทั้งตี้ก่อนเวลาเล่น 15 นาที</p>")],
+  faq=[("หาเพื่อนเล่น Roblox ที่ไหนได้บ้าง","GameZone เป็นเว็บหาเพื่อนเล่นเกมของคนไทย มีห้อง Roblox แยกตามแมพ ใส่ลิงก์แมพและชื่อผู้ใช้ Roblox ให้เพื่อนแอดได้ ใช้ฟรี"),
+       ("อายุเท่าไรถึงใช้ได้","13 ปีขึ้นไป ผู้เล่นอายุต่ำกว่า 18 ปีจะไม่ถูกจับคู่กับผู้ใหญ่"),
+       ("ต้องเสียเงินไหม","ไม่ต้อง ใช้ฟรีทั้งหมด")]),
+ dict(slug="party", game=None, app="#parties",
+  title="หาตี้ล่วงหน้า ตั้งประกาศหาเพื่อนเล่นเกมคืนนี้ Valorant RoV Roblox | GameZone",
+  desc="ตั้งประกาศหาตี้ล่วงหน้าได้ถึง 3 วัน บอกเวลา แรงค์ ตำแหน่ง คนอื่นกดขอเข้าตี้ได้ตลอด แจ้งเตือนในมือถือ และเปิดห้องเสียงให้ก่อนเล่น 15 นาที",
+  h1="หาตี้ล่วงหน้า", lead="ไม่ต้องออนไลน์รอพร้อมกัน ตั้งประกาศว่าจะเล่นกี่โมง แล้วรอรับแจ้งเตือนเมื่อมีคนขอเข้าตี้",
+  cta="ดูประกาศหาตี้ทั้งหมด",
+  body=[("ใช้งานยังไง",
+     "<ol><li><b>ตั้งประกาศ</b> เลือกเกม เวลาเล่น (ล่วงหน้าได้ถึง 3 วัน) จำนวนคน แรงค์ ตำแหน่งที่ต้องการ และนิสัยที่อยากได้</li><li><b>คนอื่นกดขอเข้าตี้</b> ได้ตลอดจนถึงเวลาเล่น คุณได้แจ้งเตือนทันทีแล้วเลือกเองว่าจะรับใคร</li><li><b>ก่อนเวลาเล่น 15 นาที</b> ระบบเปิดห้องพร้อมห้องเสียงให้ทุกคนในตี้ และแจ้งเตือนทุกคน</li></ol>"),
+    ("เหมาะกับใคร",
+     "<p>คนที่ทำงานหรือเรียนทั้งวันแล้วอยากเล่นตอนกลางคืน คนที่อยากหาตี้ประจำไว้ซ้อมทุกสัปดาห์ หรือคนที่อยากหาเพื่อนเล่นแมพเดียวกันใน Roblox ตั้งประกาศไว้ตั้งแต่เช้า ตกเย็นก็ได้ตี้พร้อมเล่น</p>"),
+    ("เปิดแจ้งเตือนไว้ จะไม่พลาดคำขอ",
+     "<p>เปิดแจ้งเตือนในหน้าตั้งค่าครั้งเดียว ระบบเด้งแจ้งเตือนในมือถือหรือคอมเมื่อมีคนขอเข้าตี้ เมื่อคุณได้รับเข้าตี้ และเมื่อห้องเปิด แม้ไม่ได้เปิดเว็บค้างไว้</p>")],
+  faq=[("ตั้งประกาศล่วงหน้าได้นานแค่ไหน","ได้สูงสุด 3 วัน และต้องห่างจากตอนนี้อย่างน้อย 10 นาที"),
+       ("ตั้งได้กี่ประกาศ","พร้อมกันได้สูงสุด 3 ประกาศต่อบัญชี"),
+       ("ต้องเสียเงินไหม","ไม่ต้อง ใช้ฟรี")]),
+ dict(slug="quick-match", game=None, app="#quick",
+  title="จับคู่หาเพื่อนเล่นเกมทันที ไม่ต้องสมัคร Valorant RoV Roblox | GameZone",
+  desc="จับคู่ด่วนกับคนที่อยากเล่นเกมเดียวกัน แรงค์ใกล้กัน แชทแบบไม่เปิดเผยตัวตน แลกชื่อในเกมแล้วเข้าเกมได้เลย ไม่ต้องสมัครสมาชิก",
+  h1="จับคู่ด่วน หาเพื่อนเล่นทันที", lead="เลือกเกม โหมด และแรงค์ ระบบจับคู่กับผู้เล่นที่อยากเล่นแบบเดียวกัน ไม่ต้องสมัครก็เริ่มได้",
+  cta="เริ่มจับคู่ด่วน",
+  body=[("ทำงานยังไง",
+     "<ol><li><b>เลือกเกม โหมด สไตล์การเล่น</b> ชิลหรือจริงจัง และแรงค์ของคุณ</li><li><b>ระบบจับคู่</b> กับคนที่แรงค์ห่างไม่เกิน 1 ขั้น</li><li><b>แชทกันแบบไม่เปิดเผยตัวตน</b> ถ้าคุยถูกคอก็แลกชื่อในเกมแล้วเข้าเกมด้วยกัน ไม่ถูกใจกดหาคนถัดไปหรือรายงานได้</li></ol>"),
+    ("ปลอดภัยแค่ไหน",
+     "<p>ผู้เล่นอายุต่ำกว่า 18 ปีจะไม่ถูกจับคู่กับผู้ใหญ่ ชื่อและโปรไฟล์ของคุณถูกซ่อนไว้จนกว่าคุณจะเลือกโชว์เอง มีปุ่มรายงานในทุกแชท ห้ามให้รหัสผ่านหรือข้อมูลส่วนตัวกับใคร</p>")],
+  faq=[("ต้องสมัครสมาชิกไหม","ไม่ต้อง เริ่มจับคู่ได้เลยในฐานะผู้เยี่ยมชม แต่ถ้าสมัครจะเข้าห้องเสียงและแอดเพื่อนได้"),
+       ("จับคู่ได้เกมอะไรบ้าง","Valorant, RoV และ Roblox")]),
+ dict(slug="tournament", game=None, app="#tournament",
+  title="ทัวร์นาเมนต์ Valorant ฟรี แข่งรายวันและซีซั่น ลงทะเบียนทีม | GameZone",
+  desc="ลงแข่ง Valorant ฟรีบน GameZone มีทัวร์นาเมนต์แบ่งดิวิชันตามแรงค์ Gold, Platinum, Diamond และแข่ง BO3 รายวันทุกวันเวลา 18:00 พร้อมรางวัล",
+  h1="ทัวร์นาเมนต์ Valorant", lead="ลงแข่งฟรีทั้งแบบซีซั่นและแข่งรายวัน สร้างทีม ชวนเพื่อนด้วยโค้ดทีม แล้วลุ้นรางวัล",
+  cta="ดูทัวร์นาเมนต์",
+  body=[("แข่งรายวัน",
+     "<p>แข่ง Valorant แบบ BO3 (ชนะ 2 ใน 3 แมพ) วันละ 1 คู่ เวลา 18:00 น. ไม่จำกัดแรงค์ สองทีมแรกที่สมัครวันไหนได้แข่งวันนั้น ทีมที่ชนะได้ GZ Point หารกันตามจำนวนผู้เล่น</p>"),
+    ("ทัวร์นาเมนต์ซีซั่น",
+     "<p>แบ่งดิวิชันตามแรงค์ Gold, Platinum และ Diamond ดิวิชันละ 6 ทีม แข่ง BO3 วันละ 1 คู่ เริ่มแข่ง 7 วันหลังทีมครบทุกสาย ลงทะเบียนฟรี สร้างทีมในฐานะหัวหน้า แล้วส่งโค้ดทีมให้เพื่อน</p>"),
+    ("ยังไม่มีทีม?",
+     "<p>หาเพื่อนร่วมทีมได้จากห้องหาตี้ Valorant หรือตั้งประกาศหาตี้ล่วงหน้าว่ากำลังหาทีมลงแข่ง</p>")],
+  faq=[("ลงแข่งเสียเงินไหม","ไม่เสีย ลงทะเบียนฟรี"),("ต้องมีกี่คน","ผู้เล่นหลัก 5 คน มีตัวสำรองได้ 1 คน และโค้ช 1 คน")]),
+ dict(slug="hire", game=None, app="#hire",
+  title="จ้างเพื่อนเล่นเกม หาคนเล่นเกมด้วย Valorant RoV Roblox (18+) | GameZone",
+  desc="จ้างเพื่อนเล่นเกมที่ผ่านการอนุมัติจากแอดมิน ดูราคา รีวิว และเกมที่รับเล่น จ่ายผ่าน PromptPay ในแชท สำหรับผู้ใช้อายุ 18 ปีขึ้นไป",
+  h1="จ้างเพื่อนเล่นเกม", lead="อยากมีคนเล่นด้วยตอนนี้เลย เลือกเพื่อนเล่นที่แอดมินอนุมัติแล้ว ดูราคาและรีวิวก่อนจ้าง",
+  cta="ดูรายชื่อเพื่อนเล่น",
+  body=[("จ้างยังไง",
+     "<ol><li><b>เลือกเพื่อนเล่น</b> ดูรูป ราคาต่อชั่วโมงหรือต่อเกม เกมที่รับ เวลาที่ว่าง และรีวิว</li><li><b>ส่งคำขอจ้าง</b> บอกจำนวนชั่วโมงหรือเกมและเวลาที่อยากเล่น</li><li><b>คุยและจ่ายในแชทของออเดอร์</b> ผ่าน PromptPay หรือบัญชีที่เพื่อนเล่นตั้งไว้ แนบสลิปในแชท</li><li><b>เล่นเสร็จแล้วให้รีวิว</b> มีปุ่มรายงานถ้าเกิดปัญหา</li></ol>"),
+    ("อยากรับจ้างเล่นเกม",
+     "<p>สมัครเป็นเพื่อนเล่นได้ ตั้งราคาเอง ใส่รูป เกมที่รับ และเวลาที่ว่าง แอดมินตรวจและอนุมัติก่อนขึ้นรายชื่อ ข้อมูลติดต่อจริงแอดมินเท่านั้นที่เห็น</p>"),
+    ("กติกาสำคัญ",
+     "<p>ทั้งผู้จ้างและผู้รับจ้างต้องอายุ 18 ปีขึ้นไป ห้ามรับจ้างไต่แรงค์ด้วยการเล่นบัญชีของคนอื่น (ผิดกติกาของเกม) GameZone ไม่ได้ถือเงินแทน การจ่ายเงินเป็นการโอนตรงระหว่างผู้ใช้</p>")],
+  faq=[("ต้องอายุเท่าไร","18 ปีขึ้นไป ทั้งผู้จ้างและผู้รับจ้าง"),("จ่ายเงินยังไง","โอนตรงให้เพื่อนเล่นผ่าน PromptPay, คิวอาร์ หรือบัญชีธนาคารที่เขาตั้งไว้ แล้วแนบสลิปในแชท")]),
+]
+
+CSS = """:root{--paper:#F3EADB;--card:#FBF6EC;--ink:#3B2F2F;--soft:#7A6A62;--coral:#EF7A5E;--mustard:#E2B04A;--nav:#3B2F2F}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans Thai","IBM Plex Sans","Leelawadee UI","Noto Sans Thai",system-ui,sans-serif;line-height:1.65}
+a{color:inherit}.w{max-width:960px;margin:0 auto;padding:0 18px}
+header{background:var(--nav);margin:14px auto 0;border-radius:18px;display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+header .logo{font-family:"Bowlby One","Arial Black",sans-serif;color:#F3EADB;text-decoration:none;font-size:19px;text-shadow:2px 2px 0 var(--coral);padding:4px 8px}
+header nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}header nav a{color:#D8CABB;text-decoration:none;font-size:14px;padding:6px 10px;border-radius:9px}header nav a:hover,header nav a[aria-current]{background:#55453F;color:#F3EADB}
+.btn{display:inline-block;background:var(--coral);color:#fff;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}.btn.ghost{background:var(--card);color:var(--ink)}
+.hero{padding:46px 0 18px}.hero .eb{font-family:"IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--soft)}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.15;margin:8px 0 12px}h2{font-size:26px;margin:34px 0 10px}
+.lead{font-size:19px;color:#5B4B45;max-width:720px}.ctas{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 8px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:18px 20px;margin:18px 0}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:10px}
+.room{display:block;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:12px 14px;text-decoration:none}.room b{display:block}.room span{font-size:13px;color:var(--soft)}
+ol{padding-left:22px}li{margin:6px 0}details{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:12px 16px;margin:10px 0}summary{font-weight:700;cursor:pointer}
+footer{margin:46px 0 30px;font-size:14px;color:var(--soft)}footer nav{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:8px}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--soft)}
+@media (max-width:700px){header nav{flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}header nav a{white-space:nowrap}}"""
+
+LIVE_JS = """<script>
+(async()=>{ const box=document.getElementById('live'); if(!box) return; const g=box.dataset.game;
+ try{ let url='%s/rest/v1/rooms?select=id,title,mode,size,game,stream_on,room_members(user_id,left_at)&order=created_at.desc&limit=30'; if(g) url+='&game=eq.'+g;
+  const r=await fetch(url,{headers:{apikey:'%s'}}); const rows=await r.json();
+  const open=(rows||[]).map(x=>({...x,n:(x.room_members||[]).filter(m=>!m.left_at).length})).filter(x=>x.n>0&&x.n<x.size).slice(0,6);
+  const esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));
+  box.innerHTML = open.length ? '<div class=\"rooms\">'+open.map(x=>'<a class=\"room\" href=\"/#r-'+x.id+'\"><b>'+(x.stream_on?'🎥 ':'')+esc(x.title)+'</b><span>'+esc((x.game||'').toUpperCase())+' · '+esc(x.mode)+' · '+x.n+'/'+x.size+' คน</span></a>').join('')+'</div>'
+   : '<p>ตอนนี้ยังไม่มีห้องว่าง สร้างห้องแรกแล้วรอเพื่อนเข้ามา หรือตั้งประกาศหาตี้ล่วงหน้าไว้ก่อนก็ได้</p>';
+ }catch(e){ box.innerHTML='<p>ดูห้องทั้งหมดได้ในเว็บ</p>'; } })();
+</script>""" % (SB_URL, SB_KEY)
+
+def page(p):
+    url = f"{SITE}/{p['slug']}/"
+    nav = "".join(f'<a href="/{s}/"{" aria-current=page" if s==p["slug"] else ""}>{html.escape(l)}</a>' for s,l in NAV)
+    faq_ld = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in p["faq"]]}
+    bc_ld = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GameZone","item":SITE+"/"},{"@type":"ListItem","position":2,"name":p["h1"],"item":url}]}
+    body = "".join(f"<h2>{html.escape(h)}</h2>{c}" for h,c in p["body"])
+    faq = "".join(f"<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q,a in p["faq"])
+    live = f'<section class="card"><h2 style="margin-top:0">ห้องที่เปิดอยู่ตอนนี้</h2><div id="live" data-game="{p["game"] or ""}"><p class="mono">กำลังโหลด…</p></div></section>{LIVE_JS}' if p["slug"] not in ("hire","tournament") else ""
+    return f"""<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(p['title'])}</title>
+<meta name="description" content="{html.escape(p['desc'])}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="GameZone"><meta property="og:url" content="{url}">
+<meta property="og:title" content="{html.escape(p['title'])}"><meta property="og:description" content="{html.escape(p['desc'])}">
+<meta property="og:image" content="{SITE}/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-180.png"><meta name="theme-color" content="#3B2F2F">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo.css">
+<script type="application/ld+json">{json.dumps(faq_ld,ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps(bc_ld,ensure_ascii=False)}</script>
+</head><body><div class="w">
+<header><a class="logo" href="/">GameZone</a><nav aria-label="หน้าหลัก">{nav}</nav></header>
+<main><section class="hero"><span class="eb">GameZone · หาเพื่อนเล่นเกม</span><h1>{html.escape(p['h1'])}</h1><p class="lead">{html.escape(p['lead'])}</p>
+<div class="ctas"><a class="btn" href="/{p['app']}">{html.escape(p['cta'])}</a><a class="btn ghost" href="/#parties">ตั้งประกาศหาตี้</a></div></section>
+{live}
+{body}
+<h2>คำถามที่พบบ่อย</h2>{faq}
+<div class="ctas" style="margin-top:30px"><a class="btn" href="/{p['app']}">{html.escape(p['cta'])}</a></div></main>
+<footer><nav>{nav}<a href="/#app">ดาวน์โหลดแอป</a><a href="/#privacy">นโยบายความเป็นส่วนตัว</a></nav><span>© GameZone · joingamezone.com · เว็บหาเพื่อนเล่นเกมสำหรับคนไทย</span></footer>
+</div></body></html>
+"""
+
+def main():
+    open(os.path.join(ROOT,"seo.css"),"w").write(CSS)
+    for p in PAGES:
+        d = os.path.join(ROOT,p["slug"]); os.makedirs(d,exist_ok=True)
+        open(os.path.join(d,"index.html"),"w").write(page(p))
+    urls = [("",  "1.0","weekly")] + [(p["slug"]+"/","0.8","weekly") for p in PAGES] + [("streamer/","0.6","monthly")]
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
+        f"  <url><loc>{SITE}/{u}</loc><lastmod>{TODAY}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>\n" for u,pr,c in urls) + "</urlset>\n"
+    open(os.path.join(ROOT,"sitemap.xml"),"w").write(sm)
+    print("built", len(PAGES), "pages")
+main()

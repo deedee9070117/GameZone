@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>จับคู่หาเพื่อนเล่นเกมทันที ไม่ต้องสมัคร Valorant RoV Roblox | GameZone</title>
+<meta name="description" content="จับคู่ด่วนกับคนที่อยากเล่นเกมเดียวกัน แรงค์ใกล้กัน แชทแบบไม่เปิดเผยตัวตน แลกชื่อในเกมแล้วเข้าเกมได้เลย ไม่ต้องสมัครสมาชิก">
+<link rel="canonical" href="https://joingamezone.com/quick-match/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="GameZone"><meta property="og:url" content="https://joingamezone.com/quick-match/">
+<meta property="og:title" content="จับคู่หาเพื่อนเล่นเกมทันที ไม่ต้องสมัคร Valorant RoV Roblox | GameZone"><meta property="og:description" content="จับคู่ด่วนกับคนที่อยากเล่นเกมเดียวกัน แรงค์ใกล้กัน แชทแบบไม่เปิดเผยตัวตน แลกชื่อในเกมแล้วเข้าเกมได้เลย ไม่ต้องสมัครสมาชิก">
+<meta property="og:image" content="https://joingamezone.com/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-180.png"><meta name="theme-color" content="#3B2F2F">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ต้องสมัครสมาชิกไหม", "acceptedAnswer": {"@type": "Answer", "text": "ไม่ต้อง เริ่มจับคู่ได้เลยในฐานะผู้เยี่ยมชม แต่ถ้าสมัครจะเข้าห้องเสียงและแอดเพื่อนได้"}}, {"@type": "Question", "name": "จับคู่ได้เกมอะไรบ้าง", "acceptedAnswer": {"@type": "Answer", "text": "Valorant, RoV และ Roblox"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GameZone", "item": "https://joingamezone.com/"}, {"@type": "ListItem", "position": 2, "name": "จับคู่ด่วน หาเพื่อนเล่นทันที", "item": "https://joingamezone.com/quick-match/"}]}</script>
+</head><body><div class="w">
+<header><a class="logo" href="/">GameZone</a><nav aria-label="หน้าหลัก"><a href="/valorant/">หาเพื่อนเล่น Valorant</a><a href="/rov/">หาเพื่อนเล่น RoV</a><a href="/roblox/">หาเพื่อนเล่น Roblox</a><a href="/party/">หาตี้ล่วงหน้า</a><a href="/quick-match/" aria-current=page>จับคู่ด่วน</a><a href="/tournament/">ทัวร์นาเมนต์</a><a href="/hire/">จ้างเพื่อนเล่นเกม</a><a href="/streamer/">สำหรับสตรีมเมอร์</a></nav></header>
+<main><section class="hero"><span class="eb">GameZone · หาเพื่อนเล่นเกม</span><h1>จับคู่ด่วน หาเพื่อนเล่นทันที</h1><p class="lead">เลือกเกม โหมด และแรงค์ ระบบจับคู่กับผู้เล่นที่อยากเล่นแบบเดียวกัน ไม่ต้องสมัครก็เริ่มได้</p>
+<div class="ctas"><a class="btn" href="/#quick">เริ่มจับคู่ด่วน</a><a class="btn ghost" href="/#parties">ตั้งประกาศหาตี้</a></div></section>
+<section class="card"><h2 style="margin-top:0">ห้องที่เปิดอยู่ตอนนี้</h2><div id="live" data-game=""><p class="mono">กำลังโหลด…</p></div></section><script>
+(async()=>{ const box=document.getElementById('live'); if(!box) return; const g=box.dataset.game;
+ try{ let url='https://eqmwmzdpqhtsstnusqub.supabase.co/rest/v1/rooms?select=id,title,mode,size,game,stream_on,room_members(user_id,left_at)&order=created_at.desc&limit=30'; if(g) url+='&game=eq.'+g;
+  const r=await fetch(url,{headers:{apikey:'sb_publishable_m-OUc5846sp8OiHqmytqyQ_KPpkd5cx'}}); const rows=await r.json();
+  const open=(rows||[]).map(x=>({...x,n:(x.room_members||[]).filter(m=>!m.left_at).length})).filter(x=>x.n>0&&x.n<x.size).slice(0,6);
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  box.innerHTML = open.length ? '<div class="rooms">'+open.map(x=>'<a class="room" href="/#r-'+x.id+'"><b>'+(x.stream_on?'🎥 ':'')+esc(x.title)+'</b><span>'+esc((x.game||'').toUpperCase())+' · '+esc(x.mode)+' · '+x.n+'/'+x.size+' คน</span></a>').join('')+'</div>'
+   : '<p>ตอนนี้ยังไม่มีห้องว่าง สร้างห้องแรกแล้วรอเพื่อนเข้ามา หรือตั้งประกาศหาตี้ล่วงหน้าไว้ก่อนก็ได้</p>';
+ }catch(e){ box.innerHTML='<p>ดูห้องทั้งหมดได้ในเว็บ</p>'; } })();
+</script>
+<h2>ทำงานยังไง</h2><ol><li><b>เลือกเกม โหมด สไตล์การเล่น</b> ชิลหรือจริงจัง และแรงค์ของคุณ</li><li><b>ระบบจับคู่</b> กับคนที่แรงค์ห่างไม่เกิน 1 ขั้น</li><li><b>แชทกันแบบไม่เปิดเผยตัวตน</b> ถ้าคุยถูกคอก็แลกชื่อในเกมแล้วเข้าเกมด้วยกัน ไม่ถูกใจกดหาคนถัดไปหรือรายงานได้</li></ol><h2>ปลอดภัยแค่ไหน</h2><p>ผู้เล่นอายุต่ำกว่า 18 ปีจะไม่ถูกจับคู่กับผู้ใหญ่ ชื่อและโปรไฟล์ของคุณถูกซ่อนไว้จนกว่าคุณจะเลือกโชว์เอง มีปุ่มรายงานในทุกแชท ห้ามให้รหัสผ่านหรือข้อมูลส่วนตัวกับใคร</p>
+<h2>คำถามที่พบบ่อย</h2><details><summary>ต้องสมัครสมาชิกไหม</summary><p>ไม่ต้อง เริ่มจับคู่ได้เลยในฐานะผู้เยี่ยมชม แต่ถ้าสมัครจะเข้าห้องเสียงและแอดเพื่อนได้</p></details><details><summary>จับคู่ได้เกมอะไรบ้าง</summary><p>Valorant, RoV และ Roblox</p></details>
+<div class="ctas" style="margin-top:30px"><a class="btn" href="/#quick">เริ่มจับคู่ด่วน</a></div></main>
+<footer><nav><a href="/valorant/">หาเพื่อนเล่น Valorant</a><a href="/rov/">หาเพื่อนเล่น RoV</a><a href="/roblox/">หาเพื่อนเล่น Roblox</a><a href="/party/">หาตี้ล่วงหน้า</a><a href="/quick-match/" aria-current=page>จับคู่ด่วน</a><a href="/tournament/">ทัวร์นาเมนต์</a><a href="/hire/">จ้างเพื่อนเล่นเกม</a><a href="/streamer/">สำหรับสตรีมเมอร์</a><a href="/#app">ดาวน์โหลดแอป</a><a href="/#privacy">นโยบายความเป็นส่วนตัว</a></nav><span>© GameZone · joingamezone.com · เว็บหาเพื่อนเล่นเกมสำหรับคนไทย</span></footer>
+</div></body></html>
