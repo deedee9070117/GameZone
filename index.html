@@ -1270,8 +1270,10 @@ async function openRoomLive(){
     // if the live channel dropped (for example after a rate limit), rebuild it instead of staying silently disconnected
     const st = RC.ch && RC.ch.state; if(RC.connect && st!=="joined" && st!=="joining"){ try{ sb.removeChannel(RC.ch); }catch(e){} RC.connect(RC.priv!==false); }
   },8000);
-  const beat = () => sb.from("room_members").update({last_seen:new Date().toISOString()}).eq("room_id",id).eq("user_id",S.me.id).then(()=>{});
-  beat(); RC.hb = setInterval(beat,20000);
+  const beat = () => { const now = new Date().toISOString();
+    sb.auth.getSession().then(({data})=>{ if(RC.id===id && data && data.session) RC.tok = data.session.access_token; }).catch(()=>{});
+    return sb.from("room_members").update({last_seen:now,live_at:now,closing_at:null}).eq("room_id",id).eq("user_id",S.me.id).then(()=>{}); };
+  beat(); RC.hb = setInterval(beat,20000); RC.beat = beat;
 }
 // presence updates are rate limited by the server, so they are sent at most once every few seconds; mute state travels by broadcast instead
 let trackT = null, trackAt = 0;
@@ -3822,6 +3824,11 @@ document.addEventListener("keydown", e => { if(route()!=="pop" || e.repeat || (e
 document.addEventListener("keyup", e => { if(e.key===" " || e.key==="Enter") popUp(); });
 document.addEventListener("input", e => { if(e.target.id!=="pw-search") return; const q = e.target.value.trim().toLowerCase(); document.querySelectorAll("#pw-clist button").forEach(b=>{ b.hidden = !!q && !b.dataset.n.includes(q); }); });
 window.addEventListener("pagehide", () => { if(POP.pend) popFlush(); });
+// closing the tab counts as leaving the room: the server removes the member ~30 s later unless the page comes back (a reload)
+window.addEventListener("pagehide", () => { if(!RC.id || !RC.member || !RC.tok) return;
+  try{ fetch(SB_URL+"/rest/v1/rpc/room_closing", {method:"POST", keepalive:true, headers:{"Content-Type":"application/json", apikey:SB_KEY, Authorization:"Bearer "+RC.tok}, body:JSON.stringify({p_room:RC.id})}); }catch(_){}
+});
+window.addEventListener("pageshow", e => { if(e.persisted && RC.beat) RC.beat(); });
 
 window.addEventListener("hashchange", () => { if(route()!=="pop") stopPop(); if(route()!=="order") stopOrder(); if(["hire","home"].includes(route())) loadComps(); if(route()==="orders") loadOrders(); if(route()==="hire-join") loadMyComp(); if(route()!=="quick" && Q.st!=="idle") qLeave(); S.menu=false; S.dialog=null; renderDialog(); render(); window.scrollTo(0,0); if(["home","rooms",...ROOM_GAMES].includes(route())) loadVRooms(); if(route()==="event") loadEvent(); if(route()==="parties") loadParties(); if(route()==="news") loadNews(); if(route()==="tournament") loadTour(); });
 
