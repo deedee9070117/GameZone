@@ -120,10 +120,10 @@ section.block{padding:28px 0}
 html:has(body.ov),body.ov{background:transparent!important}
 body.ov #nav,body.ov footer,body.ov #side-root,body.ov #lside-root,body.ov #dock-root,body.ov #lang-root,body.ov #toast,body.ov #dialog-root{display:none!important}
 body.ov .wrap{max-width:none;padding:0;margin:0}
-.ovc{width:400px;margin:10px;background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:18px;display:flex;flex-direction:column;gap:12px;font-size:16px}
+.ovc{width:400px;margin:10px;background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:16px 18px;display:flex;flex-direction:column;gap:10px;font-size:16px}
 .ovc .logo{font-family:var(--font-display);font-size:22px;color:var(--coral)}
 .ovc h2{margin:0;font-size:26px;line-height:1.15}
-.ovc .qr{display:flex;gap:14px;align-items:center}.ovc .qr #ov-qr{width:130px;height:130px;background:#fff;border:2px solid var(--ink);border-radius:10px;flex:none;padding:4px}
+.ovc .qr{display:flex;gap:14px;align-items:center}.ovc .qr #ov-qr{width:120px;height:120px;background:#fff;border:2px solid var(--ink);border-radius:10px;flex:none;padding:4px}
 .ovc .qr #ov-qr svg{width:100%;height:100%}
 .ovc .sq-row{padding:6px 8px}
 .modes-more{margin-top:12px;background:none;border:2px dashed var(--ink-soft);border-radius:12px;padding:9px 16px;font-weight:600;color:var(--ink);width:100%}.modes-more:hover{border-style:solid;background:var(--card)}
@@ -3023,7 +3023,7 @@ function ovInner(){ const id = location.hash.slice(4), d = SQ.id===id ? SQ.data 
   if(!d) return `<div class="ovc"><div class="logo">GameZone</div><p>${t("loading")}</p></div>`;
   if(!d.on) return `<div class="ovc"><div class="logo">GameZone</div><p>${t("ovOff")}</p></div>`;
   const called = d.list.filter(x=>x.status==="called"), waiting = d.list.filter(x=>x.status==="waiting");
-  const show = [...called, ...waiting].slice(0,5), more = Math.max(0, called.length+waiting.length-show.length);
+  const show = [...called, ...waiting].slice(0,4), more = Math.max(0, called.length+waiting.length-show.length);
   return `<div class="ovc"><div style="display:flex;justify-content:space-between;align-items:center"><span class="logo">GameZone</span><span class="tag sq-live">🎥 LIVE</span></div>
     <h2>${t("ovPlay",{n:esc(d.host.display_name||d.host.username)})}</h2><span class="mono">${esc(gameLabel(d))} · ${esc(d.mode)}</span>
     <div class="qr"><div id="ov-qr" data-id="${id}"></div><div><b style="font-size:20px">${t("ovScan")}</b><div class="mono" style="font-size:12px;margin-top:6px;word-break:break-all">go.joingamezone.com/r/${id.slice(0,8)}…</div><div class="muted" style="margin-top:6px">${t("smWaiting",{n:waiting.length})}</div></div></div>
