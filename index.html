@@ -3823,7 +3823,7 @@ async function roomCardBlob(r){
 }
 
 /* ---------- hire share card (preview picture for go.joingamezone.com/h/<username>) ---------- */
-function hireCardSig(p,c){ return JSON.stringify([p.display_name,p.username,p.avatar,c.headline,c.price,c.unit,c.games,c.times,c.schedule,(c.photos||[])[0],c.rating,c.rating_n,c.orders_done,S.lang,1]); }
+function hireCardSig(p,c){ return JSON.stringify([p.display_name,p.username,p.avatar,c.headline,c.price,c.unit,c.games,c.times,c.schedule,(c.photos||[])[0],c.rating,c.rating_n,c.orders_done,S.lang,2]); }
 async function hireCardSync(p,c){
   if(!S.me || !p || !c || p.id!==S.me.id || c.status!=="approved") return;
   const sig = hireCardSig(p,c), key = "gz.hcard."+p.id; if(lsGet(key)===sig) return;
@@ -3849,14 +3849,8 @@ async function hireCardBlob(p,c){
   let im = ph ? await cardImg(mediaURL(ph), true) : null, pos = [.5,.3];
   if(!im && gi){ im = await cardImg(gi[0]); pos = gi[1].split(" ").map(v=>parseFloat(v)/100); }
   if(im){ const sc = Math.max(art/im.width, ch/im.height), iw = im.width*sc, ih = im.height*sc; x.drawImage(im, ax+(art-iw)*pos[0], cy+(ch-ih)*pos[1], iw, ih); }
-  const gr = x.createLinearGradient(0,cy+ch*.55,0,cy+ch); gr.addColorStop(0,"rgba(43,34,36,0)"); gr.addColorStop(1,"rgba(43,34,36,.88)"); x.fillStyle = gr; x.fillRect(ax,cy,art,ch);
   x.restore();
   x.strokeStyle = INK; x.lineWidth = 4; x.beginPath(); x.moveTo(ax,cy); x.lineTo(ax,cy+ch); x.stroke();
-  // price badge on the photo
-  x.font = `700 46px ${TH}`; const pr = baht(c.price), pw = x.measureText(pr).width; x.font = `400 24px ${TH}`; const unit = perTxt(c.unit), uw = x.measureText(unit).width;
-  const bw = pw+uw+52, bxx = ax+24, byy = cy+ch-96;
-  x.fillStyle = INK; cardRR(x,bxx+5,byy+5,bw,70,20); x.fill(); x.fillStyle = MUST; cardRR(x,bxx,byy,bw,70,20); x.fill(); x.lineWidth = 3.5; x.strokeStyle = INK; x.stroke();
-  x.fillStyle = INK; x.font = `700 46px ${TH}`; x.fillText(pr, bxx+20, byy+52); x.font = `400 24px ${TH}`; x.fillText(unit, bxx+28+pw, byy+50);
   x.lineWidth = 4; x.strokeStyle = INK; cardRR(x,cx,cy,cw,ch,R); x.stroke();
   // left
   const L = cx+46, maxW = cw-art-92; let y = cy+60;
@@ -3881,7 +3875,11 @@ async function hireCardBlob(p,c){
     x.fillStyle = bg; cardRR(x,chx,y,w,42,21); x.fill(); x.lineWidth = 2.5; x.strokeStyle = INK; x.stroke(); x.fillStyle = fg; x.fillText(label, chx+17, y+29); chx += w+10; }
   // call to action pinned to the bottom
   const by = cy+ch-58;
-  if(c.schedule){ x.font = `400 21px ${TH}`; x.fillStyle = "#5B4E49"; x.fillText(cardLines(x, "🕘 "+c.schedule.replace(/\s+/g," "), maxW-250, 1)[0], L, by+8); }
+  // price badge, bottom left, so the buddy's photo stays uncovered
+  x.font = `700 44px ${TH}`; const pr = baht(c.price), pw = x.measureText(pr).width; x.font = `400 23px ${TH}`; const unit = perTxt(c.unit), uw = x.measureText(unit).width;
+  const bw = pw+uw+50, bxx = L, byy = by-33;
+  x.fillStyle = INK; cardRR(x,bxx+5,byy+5,bw,66,20); x.fill(); x.fillStyle = MUST; cardRR(x,bxx,byy,bw,66,20); x.fill(); x.lineWidth = 3.5; x.strokeStyle = INK; x.stroke();
+  x.fillStyle = INK; x.font = `700 44px ${TH}`; x.fillText(pr, bxx+20, byy+49); x.font = `400 23px ${TH}`; x.fillText(unit, bxx+28+pw, byy+47);
   x.font = `700 25px ${TH}`; const cta = t("hrCardCta"), cbw = x.measureText(cta).width+48, cbx = L+maxW-cbw, cby = by-29;
   x.fillStyle = INK; cardRR(x,cbx+6,cby+6,cbw,58,18); x.fill(); x.fillStyle = CORAL; cardRR(x,cbx,cby,cbw,58,18); x.fill(); x.lineWidth = 3.5; x.strokeStyle = INK; x.stroke();
   x.fillStyle = "#fff"; x.fillText(cta, cbx+24, cby+38);
