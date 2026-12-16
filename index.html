@@ -2584,7 +2584,7 @@ document.addEventListener("submit", async e => {
   const { error } = await sb.rpc("admin_notify",{p_user:d.uid,p_body:body}); if(error) return toast(t("tFail"));
   S.dialog = null; renderDialog(); toast(t("amSent"));
 });
-const noticesHTML = () => (SOC.notices||[]).map(n=>`<div class="notice ${n.read_at&&!(S.ntFresh&&S.ntFresh.has(n.id))?"dim":""}"><span class="mono">📣 ${t(n.kind==="redeem"?"ntRedeem":n.kind==="party"?"ptNav":n.kind==="match"?"ntMatch":n.kind==="system"?"ntSystem":"ntAdmin")} · ${new Date(n.created_at).toLocaleString([], {dateStyle:"medium",timeStyle:"short"})}</span><p>${esc(n.body)}</p>${n.link&&n.link.startsWith("/#")?`<button class="btn small" data-act="close-go" data-to="${esc(n.link.slice(2))}">${t("ntOpen")}</button>`:""}${n.kind==="redeem"&&S.isAdmin?`<button class="btn small" data-go="admin">${t("admin")}</button>`:""}</div>`).join("");
+const noticesHTML = () => (SOC.notices||[]).map(n=>`<div class="notice ${n.read_at&&!(S.ntFresh&&S.ntFresh.has(n.id))?"dim":""}"><span class="mono">📣 ${t(n.kind==="redeem"?"ntRedeem":n.kind==="party"?"ptNav":n.kind==="match"?"ntMatch":n.kind==="system"?"ntSystem":"ntAdmin")} · ${new Date(n.created_at).toLocaleString([], {dateStyle:"medium",timeStyle:"short"})}</span><p>${esc(n.body)}</p>${n.link&&n.link.startsWith("/#")?`<button class="btn small" data-act="close-go" data-to="${esc(n.link.slice(2))}">${t("ntOpen")}</button>`:n.link&&/^\/[a-z0-9-]+\/$/.test(n.link)?`<a class="btn small" href="${esc(n.link)}">${t("ntOpen")}</a>`:""}${n.kind==="redeem"&&S.isAdmin?`<button class="btn small" data-go="admin">${t("admin")}</button>`:""}</div>`).join("");
 
 /* ---------- invite codes: both sides get 20 GZ Point when a new account signs up with one ---------- */
 function inviteBoxHTML(){
