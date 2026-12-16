@@ -170,7 +170,7 @@ body.ov .wrap{max-width:none;padding:0;margin:0}
 .room h3{font-family:var(--font-body);font-weight:600;font-size:17px;letter-spacing:0;line-height:1.3}
 .slots{display:flex;gap:5px}
 .slot{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);background:transparent} .slot.on{background:var(--ink)} .slot.me{background:var(--mustard)}
-.room-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.room-host{display:flex;align-items:center;gap:10px;flex:none;max-width:48%;text-align:left}.room-host>span{display:flex;flex-direction:column;min-width:0;overflow:hidden}.room-host{max-width:42%}.room-host b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.room-host small{font-size:12px;color:var(--ink-soft)}.room-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 
 label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:500}
 .inp{border:2px solid var(--ink);border-radius:10px;background:var(--field);padding:9px 12px;width:100%;min-width:0}
@@ -1185,12 +1185,12 @@ function vroomListHTML(g){ const all = g ? S.vrooms.filter(r=>roomGame(r)===g) :
   const btn = `<div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button class="btn small" data-act="rf-toggle" aria-expanded="${!!S.rfOpen}" aria-label="${t("fTitle")}" title="${t("fTitle")}"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M2 4h16l-6 7v5l-4 2v-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>${t("fShort")}${n?` <b>${n}</b>`:""}</button></div>`;
   return btn+(S.rfOpen?roomFilterBar(g):"")+(list.length?`<div class="grid g2">${list.map(vroomCard).join("")}</div>`:`<p class="muted">${t("fNone")}</p>`); }
 function vroomCard(r){
-  const m = membersOf(r), full = m.length>=r.size, mine = S.me && m.some(x=>x.user_id===S.me.id), host = m.find(x=>x.user_id===r.host_id);
+  const m = membersOf(r), full = m.length>=r.size, mine = S.me && m.some(x=>x.user_id===S.me.id), host = m.find(x=>x.user_id===r.host_id), hp = host && host.profiles;
   return `<button class="card room" data-act="vroom" data-id="${r.id}">
-    <div class="room-top"><div><span class="mono">${esc(gameLabel(r))} · ${esc(r.mode)}</span><h3>${esc(r.title)}</h3></div>
-    <span class="tag ${mine?"you":full?"full":"open"}">${mine?t("youIn"):full?t("full"):t("open")}</span></div>
+    <div class="room-top"><div style="min-width:0"><span class="mono">${esc(gameLabel(r))} · ${esc(r.mode)}</span><h3>${esc(r.title)}</h3></div>
+    ${hp?`<span class="room-host">${avatar(hp,44)}<span><b>${esc(hp.display_name)}</b><small>${t("host")}${ONLINE.has(r.host_id)?" · 🟢":""}</small></span></span>`:""}</div>
     <div class="chips" style="align-items:center">${rankTag(r)}${r.need_roles.map(x=>`<span class="tag c-mustard">${esc(tl(x))}</span>`).join("")}${r.req_vibes.slice(0,3).map(x=>`<span class="tag">${esc(tl(x))}</span>`).join("")}</div>
-    <div class="room-foot"><span class="muted">${t("host")} ${esc(host&&host.profiles?host.profiles.display_name:"")}</span>
+    <div class="room-foot"><span class="tag ${mine?"you":full?"full":"open"}">${mine?t("youIn"):full?t("full"):t("open")}</span>
     <span class="slots" aria-label="${t("nOf",{a:m.length,b:r.size})}">${Array.from({length:r.size},(_,i)=>`<i class="slot ${i<m.length?(S.me&&m[i].user_id===S.me.id?"me":"on"):""}"></i>`).join("")}</span></div>
   </button>`;
 }
