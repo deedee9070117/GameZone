@@ -470,7 +470,7 @@ button.dock:hover{background:var(--field)}
 #lside-root .lside{position:fixed;top:16px;left:16px;bottom:16px;width:236px;z-index:30;background:var(--card);border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
 .lslist{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:0 -4px;padding:0 4px}
 .lsitem{display:flex;gap:10px;align-items:center;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:6px;cursor:pointer}
-.lsitem:hover{border-color:var(--ink)}.lsitem img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;border:2px solid var(--ink)}
+.lsitem:hover{border-color:var(--ink)}.lsitem>.av{flex:none}
 .lsitem>span{display:flex;flex-direction:column;min-width:0;font-size:13px}.lsitem>span>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lsprice{color:var(--coral);font-weight:800}
 @media (min-width:1500px){ body.lside{padding-left:260px} body.lside .home-comps{display:none} body.lside #lside-root .lside{bottom:72px} }
 .csvc{display:flex;flex-direction:column;gap:14px;margin:18px 0;border-width:3px;background:linear-gradient(180deg,#fff8ea,var(--card))}
@@ -1523,7 +1523,7 @@ function drawLSide(){ const root = $("#lside-root"); if(!root) return; const sho
   document.body.classList.toggle("lside", show);
   if(!show){ root.innerHTML = ""; return; } if(!S.comps){ root.innerHTML = ""; loadComps(); return; }
   root.innerHTML = `<aside class="lside" aria-label="${t("hrSide")}"><div class="rm-row"><b>🎮 ${t("hrSide")}</b><span class="tag">${t("hrAdultTag")}</span></div>
-    <div class="lslist">${S.comps.slice(0,10).map(c=>`<button class="lsitem" data-go="u-${esc(c.username)}">${c.photo?`<img src="${esc(mediaURL(c.photo))}" alt="" loading="lazy">`:avatar(c,52)}<span><b>${esc(c.display_name)}${ONLINE.has(c.id)?` <i class="odot-inline"></i>`:""}</b><span class="muted">${esc(c.games.map(g=>GAMES[g]?GAMES[g].name:g).join(", "))}</span><span class="lsprice">${baht(c.price)} ${perTxt(c.unit)}</span></span></button>`).join("") || `<p class="muted">${t("hrNone")}</p>`}</div>
+    <div class="lslist">${S.comps.slice(0,10).map(c=>`<button class="lsitem" data-go="u-${esc(c.username)}">${avatarInner(c,52)}<span><b>${esc(c.display_name)}${ONLINE.has(c.id)?` <i class="odot-inline"></i>`:""}</b><span class="muted">${esc(c.games.map(g=>GAMES[g]?GAMES[g].name:g).join(", "))}</span><span class="lsprice">${baht(c.price)} ${perTxt(c.unit)}</span></span></button>`).join("") || `<p class="muted">${t("hrNone")}</p>`}</div>
     <div class="chips"><button class="btn small coral" data-go="hire">${t("hrSeeAll")}</button><button class="btn small" data-go="hire-join">${t("hrJoin")}</button></div></aside>`; }
 window.addEventListener("resize", ()=>{ clearTimeout(window.__lsT); window.__lsT = setTimeout(drawLSide,150); });
 
