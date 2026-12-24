@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fil"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameZone: Maghanap ng Kalaro sa Paborito Mong Game</title>
+<meta name="description" content="Maghanap ng kakampi sa Mobile Legends, Valorant, CS2, LoL, Dota 2, PUBG, Apex, RoV at Roblox ayon sa rank, role, at bansa. May voice chat. Libre.">
+<link rel="canonical" href="https://joingamezone.com/fil/">
+<link rel="alternate" hreflang="th" href="https://joingamezone.com/">
+<link rel="alternate" hreflang="en" href="https://joingamezone.com/en/">
+<link rel="alternate" hreflang="tl" href="https://joingamezone.com/fil/">
+<link rel="alternate" hreflang="x-default" href="https://joingamezone.com/en/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="GameZone"><meta property="og:url" content="https://joingamezone.com/fil/">
+<meta property="og:title" content="GameZone: Maghanap ng Kalaro sa Paborito Mong Game"><meta property="og:description" content="Maghanap ng kakampi sa Mobile Legends, Valorant, CS2, LoL, Dota 2, PUBG, Apex, RoV at Roblox ayon sa rank, role, at bansa. May voice chat. Libre.">
+<meta property="og:image" content="https://joingamezone.com/og/fil-home.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-180.png"><meta name="theme-color" content="#3B2F2F">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Libre ba ang GameZone?", "acceptedAnswer": {"@type": "Answer", "text": "Oo. Libre ang mga room, party post, quick match, at voice chat."}}, {"@type": "Question", "name": "Anong mga game ang mayroon?", "acceptedAnswer": {"@type": "Answer", "text": "Mobile Legends, Valorant, CS2, LoL, Dota 2, PUBG, Apex Legends, RoV, at Roblox."}}, {"@type": "Question", "name": "May Filipino ba ang site?", "acceptedAnswer": {"@type": "Answer", "text": "Oo. Mayroon ding English, Thai, Chinese, at Japanese."}}, {"@type": "Question", "name": "Ilang taon dapat?", "acceptedAnswer": {"@type": "Answer", "text": "13 pataas."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GameZone", "item": "https://joingamezone.com/fil/"}]}</script>
+</head><body><div class="w">
+<header><a class="logo" href="/fil/">GameZone</a><nav aria-label="Pangunahin"><a href="/fil/mlbb/">MLBB</a><a href="/fil/valorant/">Valorant</a><a href="/fil/dota2/">Dota 2</a><a href="/fil/lol/">LoL</a><a href="/fil/cs2/">CS2</a><a href="/fil/pubg/">PUBG</a><a href="/fil/roblox/">Roblox</a><a href="/fil/apex/">Apex</a><a href="/fil/rov/">RoV</a><a href="/fil/party/">Party para mamaya</a><a href="/fil/quick-match/">Quick match</a></nav></header>
+<main><section class="hero"><span class="eb">GameZone · Maghanap ng kalaro</span><h1>Maghanap ng kalaro</h1><p class="lead">Piliin ang game mo, hanapin ang mga malapit sa rank mo at kapareho mong maglaro, at mag-usap sa browser bago magsimula.</p>
+<div class="ctas"><a class="btn" href="/?lang=fil#home">Buksan ang GameZone</a><a class="btn ghost" href="/?lang=fil#parties">Mag-post ng party</a></div></section>
+<section class="card"><h2 style="margin-top:0">Mga bukas na room ngayon</h2><div id="live" data-game="" data-q="?lang=fil" data-ppl="players" data-none="Wala pang bukas na room ngayon. Gumawa ng una, o mag-post ng party para mamaya at ma-notify kapag may gustong sumali." data-err="Tingnan ang lahat ng room sa site."><p class="mono">Naglo-load…</p></div></section><script>
+(async()=>{ const box=document.getElementById('live'); if(!box) return; const g=box.dataset.game;
+ try{ let url='https://eqmwmzdpqhtsstnusqub.supabase.co/rest/v1/rooms?select=id,title,mode,size,game,stream_on,room_members(user_id,left_at)&order=created_at.desc&limit=30'; if(g) url+='&game=eq.'+g;
+  const r=await fetch(url,{headers:{apikey:'sb_publishable_m-OUc5846sp8OiHqmytqyQ_KPpkd5cx'}}); const rows=await r.json();
+  const open=(rows||[]).map(x=>({...x,n:(x.room_members||[]).filter(m=>!m.left_at).length})).filter(x=>x.n>0&&x.n<x.size).slice(0,6);
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  box.innerHTML = open.length ? '<div class="rooms">'+open.map(x=>'<a class="room" href="/'+(box.dataset.q||'')+'#r-'+x.id+'"><b>'+(x.stream_on?'🎥 ':'')+esc(x.title)+'</b><span>'+esc((x.game||'').toUpperCase())+' · '+esc(x.mode)+' · '+x.n+'/'+x.size+' '+box.dataset.ppl+'</span></a>').join('')+'</div>'
+   : '<p>'+box.dataset.none+'</p>';
+ }catch(e){ box.innerHTML='<p>'+box.dataset.err+'</p>'; } })();
+</script>
+<h2>Tatlong paraan para makahanap ng team</h2><ol><li><b>Sumali sa room</b> na bukas ngayon, o gumawa ng sarili at itakda ang rank, role, at edad.</li><li><b>Mag-post ng party</b> para mamayang gabi o sa susunod na mga araw, at ikaw ang pipili kung sino ang sasali.</li><li><b>Mag-quick match</b> para maka-chat ang isang player na parehong game ang gusto. Hindi kailangan ng account.</li></ol><h2>Kilalanin muna ang kalaro mo</h2><p>Makikita sa profile ang rank, role, oras ng laro, bansa, at istilo ng paglalaro. Magkahiwalay ang mga wala pang 18 at ang mga adult, at puwede kang mag-block o mag-report.</p>
+<h2>Mga madalas itanong</h2><details><summary>Libre ba ang GameZone?</summary><p>Oo. Libre ang mga room, party post, quick match, at voice chat.</p></details><details><summary>Anong mga game ang mayroon?</summary><p>Mobile Legends, Valorant, CS2, LoL, Dota 2, PUBG, Apex Legends, RoV, at Roblox.</p></details><details><summary>May Filipino ba ang site?</summary><p>Oo. Mayroon ding English, Thai, Chinese, at Japanese.</p></details><details><summary>Ilang taon dapat?</summary><p>13 pataas.</p></details>
+<div class="ctas" style="margin-top:30px"><a class="btn" href="/?lang=fil#home">Buksan ang GameZone</a></div></main>
+<footer><nav><a href="/fil/mlbb/">MLBB</a><a href="/fil/valorant/">Valorant</a><a href="/fil/dota2/">Dota 2</a><a href="/fil/lol/">LoL</a><a href="/fil/cs2/">CS2</a><a href="/fil/pubg/">PUBG</a><a href="/fil/roblox/">Roblox</a><a href="/fil/apex/">Apex</a><a href="/fil/rov/">RoV</a><a href="/fil/party/">Party para mamaya</a><a href="/fil/quick-match/">Quick match</a><a href="/?lang=fil#app">Kunin ang app</a><a href="/?lang=fil#privacy">Privacy</a><a href="/" hreflang="th" lang="th">ไทย</a><a href="/en/" hreflang="en" lang="en">English</a></nav><span>© GameZone · joingamezone.com · Hanap ng kalaro sa paborito mong game</span></footer>
+</div></body></html>

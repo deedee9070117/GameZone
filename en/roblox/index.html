@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find Roblox Friends to Play With, Map by Map | GameZone</title>
+<meta name="description" content="Find people to play Roblox with. Open a room for Blox Fruits, Doors or any map, share the link and talk in voice chat. Free, ages 13 and up.">
+<link rel="canonical" href="https://joingamezone.com/en/roblox/">
+<link rel="alternate" hreflang="th" href="https://joingamezone.com/roblox/">
+<link rel="alternate" hreflang="en" href="https://joingamezone.com/en/roblox/">
+<link rel="alternate" hreflang="tl" href="https://joingamezone.com/fil/roblox/">
+<link rel="alternate" hreflang="x-default" href="https://joingamezone.com/en/roblox/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="GameZone"><meta property="og:url" content="https://joingamezone.com/en/roblox/">
+<meta property="og:title" content="Find Roblox Friends to Play With, Map by Map | GameZone"><meta property="og:description" content="Find people to play Roblox with. Open a room for Blox Fruits, Doors or any map, share the link and talk in voice chat. Free, ages 13 and up.">
+<meta property="og:image" content="https://joingamezone.com/og/en-roblox.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-180.png"><meta name="theme-color" content="#3B2F2F">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Signing up, rooms and voice chat are all free."}}, {"@type": "Question", "name": "How old do I have to be?", "acceptedAnswer": {"@type": "Answer", "text": "13 or older."}}, {"@type": "Question", "name": "Can I play with people from my country?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Rooms show the host's country and you can filter by it."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GameZone", "item": "https://joingamezone.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Find friends to play Roblox", "item": "https://joingamezone.com/en/roblox/"}]}</script>
+</head><body><div class="w">
+<header><a class="logo" href="/en/">GameZone</a><nav aria-label="Main"><a href="/en/valorant/">Valorant</a><a href="/en/cs2/">CS2</a><a href="/en/mlbb/">MLBB</a><a href="/en/lol/">LoL</a><a href="/en/dota2/">Dota 2</a><a href="/en/pubg/">PUBG</a><a href="/en/apex/">Apex</a><a href="/en/roblox/" aria-current=page>Roblox</a><a href="/en/rov/">RoV</a><a href="/en/party/">Plan a party</a><a href="/en/quick-match/">Quick match</a></nav></header>
+<main><section class="hero"><span class="eb">GameZone · Find gaming friends</span><h1>Find friends to play Roblox</h1><p class="lead">Meet people who want the same map as you, share the link and jump in together with voice chat.</p>
+<div class="ctas"><a class="btn" href="/?lang=en#roblox">Open Roblox rooms</a><a class="btn ghost" href="/?lang=en#parties">Post a party</a></div></section>
+<section class="card"><h2 style="margin-top:0">Rooms open right now</h2><div id="live" data-game="roblox" data-q="?lang=en" data-ppl="players" data-none="No open rooms right now. Make the first one, or post a party for later and get notified when someone asks to join." data-err="See all rooms on the site."><p class="mono">Loading…</p></div></section><script>
+(async()=>{ const box=document.getElementById('live'); if(!box) return; const g=box.dataset.game;
+ try{ let url='https://eqmwmzdpqhtsstnusqub.supabase.co/rest/v1/rooms?select=id,title,mode,size,game,stream_on,room_members(user_id,left_at)&order=created_at.desc&limit=30'; if(g) url+='&game=eq.'+g;
+  const r=await fetch(url,{headers:{apikey:'sb_publishable_m-OUc5846sp8OiHqmytqyQ_KPpkd5cx'}}); const rows=await r.json();
+  const open=(rows||[]).map(x=>({...x,n:(x.room_members||[]).filter(m=>!m.left_at).length})).filter(x=>x.n>0&&x.n<x.size).slice(0,6);
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  box.innerHTML = open.length ? '<div class="rooms">'+open.map(x=>'<a class="room" href="/'+(box.dataset.q||'')+'#r-'+x.id+'"><b>'+(x.stream_on?'🎥 ':'')+esc(x.title)+'</b><span>'+esc((x.game||'').toUpperCase())+' · '+esc(x.mode)+' · '+x.n+'/'+x.size+' '+box.dataset.ppl+'</span></a>').join('')+'</div>'
+   : '<p>'+box.dataset.none+'</p>';
+ }catch(e){ box.innerHTML='<p>'+box.dataset.err+'</p>'; } })();
+</script>
+<h2>How it works</h2><ol><li><b>Sign up free</b> and add your Roblox username so people can add you.</li><li><b>Pick a map</b> or paste its link.</li><li><b>Join a room or make one</b> and say how you play: farming, finishing levels or just hanging out.</li><li><b>Talk in the room</b> while you play.</li></ol><h2>Rooms are made for one map</h2><p>Put the link to a Roblox experience in your room and the site fills in its name, so everyone who joins opens the same map. Blox Fruits, Doors, Brookhaven, Grow a Garden or any other one works.</p><h2>Younger players</h2><p>GameZone is for ages 13 and up. Players under 18 and adults are kept apart, and you can report or block anyone. Never share your password.</p>
+<h2>Common questions</h2><details><summary>Is it free?</summary><p>Yes. Signing up, rooms and voice chat are all free.</p></details><details><summary>How old do I have to be?</summary><p>13 or older.</p></details><details><summary>Can I play with people from my country?</summary><p>Yes. Rooms show the host&#x27;s country and you can filter by it.</p></details>
+<div class="ctas" style="margin-top:30px"><a class="btn" href="/?lang=en#roblox">Open Roblox rooms</a></div></main>
+<footer><nav><a href="/en/valorant/">Valorant</a><a href="/en/cs2/">CS2</a><a href="/en/mlbb/">MLBB</a><a href="/en/lol/">LoL</a><a href="/en/dota2/">Dota 2</a><a href="/en/pubg/">PUBG</a><a href="/en/apex/">Apex</a><a href="/en/roblox/" aria-current=page>Roblox</a><a href="/en/rov/">RoV</a><a href="/en/party/">Plan a party</a><a href="/en/quick-match/">Quick match</a><a href="/?lang=en#app">Get the app</a><a href="/?lang=en#privacy">Privacy</a><a href="/roblox/" hreflang="th" lang="th">ไทย</a><a href="/fil/roblox/" hreflang="tl" lang="fil">Filipino</a></nav><span>© GameZone · joingamezone.com · Find friends to play with</span></footer>
+</div></body></html>

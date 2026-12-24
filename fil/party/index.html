@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fil"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mag-plano ng Party para Mamayang Gabi | GameZone</title>
+<meta name="description" content="I-post kung kailan ka maglalaro at anong rank at role ang kailangan. Ma-notify kapag may gustong sumali, piliin ang team, at magkita sa voice room.">
+<link rel="canonical" href="https://joingamezone.com/fil/party/">
+<link rel="alternate" hreflang="th" href="https://joingamezone.com/party/">
+<link rel="alternate" hreflang="en" href="https://joingamezone.com/en/party/">
+<link rel="alternate" hreflang="tl" href="https://joingamezone.com/fil/party/">
+<link rel="alternate" hreflang="x-default" href="https://joingamezone.com/en/party/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="GameZone"><meta property="og:url" content="https://joingamezone.com/fil/party/">
+<meta property="og:title" content="Mag-plano ng Party para Mamayang Gabi | GameZone"><meta property="og:description" content="I-post kung kailan ka maglalaro at anong rank at role ang kailangan. Ma-notify kapag may gustong sumali, piliin ang team, at magkita sa voice room.">
+<meta property="og:image" content="https://joingamezone.com/og/fil-party.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-180.png"><meta name="theme-color" content="#3B2F2F">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Gaano kaaga puwedeng mag-post?", "acceptedAnswer": {"@type": "Answer", "text": "Hanggang 3 araw, at hindi bababa sa 10 minuto mula ngayon."}}, {"@type": "Question", "name": "Ilang post ang puwede?", "acceptedAnswer": {"@type": "Answer", "text": "Tatlo nang sabay."}}, {"@type": "Question", "name": "Libre ba?", "acceptedAnswer": {"@type": "Answer", "text": "Oo."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GameZone", "item": "https://joingamezone.com/fil/"}, {"@type": "ListItem", "position": 2, "name": "Mag-plano ng party para mamaya", "item": "https://joingamezone.com/fil/party/"}]}</script>
+</head><body><div class="w">
+<header><a class="logo" href="/fil/">GameZone</a><nav aria-label="Pangunahin"><a href="/fil/mlbb/">MLBB</a><a href="/fil/valorant/">Valorant</a><a href="/fil/dota2/">Dota 2</a><a href="/fil/lol/">LoL</a><a href="/fil/cs2/">CS2</a><a href="/fil/pubg/">PUBG</a><a href="/fil/roblox/">Roblox</a><a href="/fil/apex/">Apex</a><a href="/fil/rov/">RoV</a><a href="/fil/party/" aria-current=page>Party para mamaya</a><a href="/fil/quick-match/">Quick match</a></nav></header>
+<main><section class="hero"><span class="eb">GameZone · Maghanap ng kalaro</span><h1>Mag-plano ng party para mamaya</h1><p class="lead">Hindi kailangang sabay kayong online. Sabihin kung kailan ka maglalaro at ma-notify kapag may gustong sumali.</p>
+<div class="ctas"><a class="btn" href="/?lang=fil#parties">Tingnan ang mga party post</a><a class="btn ghost" href="/?lang=fil#parties">Mag-post ng party</a></div></section>
+<section class="card"><h2 style="margin-top:0">Mga bukas na room ngayon</h2><div id="live" data-game="" data-q="?lang=fil" data-ppl="players" data-none="Wala pang bukas na room ngayon. Gumawa ng una, o mag-post ng party para mamaya at ma-notify kapag may gustong sumali." data-err="Tingnan ang lahat ng room sa site."><p class="mono">Naglo-load…</p></div></section><script>
+(async()=>{ const box=document.getElementById('live'); if(!box) return; const g=box.dataset.game;
+ try{ let url='https://eqmwmzdpqhtsstnusqub.supabase.co/rest/v1/rooms?select=id,title,mode,size,game,stream_on,room_members(user_id,left_at)&order=created_at.desc&limit=30'; if(g) url+='&game=eq.'+g;
+  const r=await fetch(url,{headers:{apikey:'sb_publishable_m-OUc5846sp8OiHqmytqyQ_KPpkd5cx'}}); const rows=await r.json();
+  const open=(rows||[]).map(x=>({...x,n:(x.room_members||[]).filter(m=>!m.left_at).length})).filter(x=>x.n>0&&x.n<x.size).slice(0,6);
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  box.innerHTML = open.length ? '<div class="rooms">'+open.map(x=>'<a class="room" href="/'+(box.dataset.q||'')+'#r-'+x.id+'"><b>'+(x.stream_on?'🎥 ':'')+esc(x.title)+'</b><span>'+esc((x.game||'').toUpperCase())+' · '+esc(x.mode)+' · '+x.n+'/'+x.size+' '+box.dataset.ppl+'</span></a>').join('')+'</div>'
+   : '<p>'+box.dataset.none+'</p>';
+ }catch(e){ box.innerHTML='<p>'+box.dataset.err+'</p>'; } })();
+</script>
+<h2>Paano ang party post</h2><ol><li><b>I-post.</b> Piliin ang game, oras sa loob ng 3 araw, dami ng tao, rank, at role.</li><li><b>Pumili ng sasali.</b> May notification sa bawat request.</li><li><b>Magkita sa room.</b> Magbubukas ito 15 minuto bago magsimula, may voice chat.</li></ol><h2>Para kanino ito</h2><p>Para sa mga may trabaho o klase buong araw at gabi lang nakakapaglaro, at sa mga gustong bumuo ng regular na grupo. Mag-post sa umaga at tingnan sa gabi kung sino ang humiling.</p>
+<h2>Mga madalas itanong</h2><details><summary>Gaano kaaga puwedeng mag-post?</summary><p>Hanggang 3 araw, at hindi bababa sa 10 minuto mula ngayon.</p></details><details><summary>Ilang post ang puwede?</summary><p>Tatlo nang sabay.</p></details><details><summary>Libre ba?</summary><p>Oo.</p></details>
+<div class="ctas" style="margin-top:30px"><a class="btn" href="/?lang=fil#parties">Tingnan ang mga party post</a></div></main>
+<footer><nav><a href="/fil/mlbb/">MLBB</a><a href="/fil/valorant/">Valorant</a><a href="/fil/dota2/">Dota 2</a><a href="/fil/lol/">LoL</a><a href="/fil/cs2/">CS2</a><a href="/fil/pubg/">PUBG</a><a href="/fil/roblox/">Roblox</a><a href="/fil/apex/">Apex</a><a href="/fil/rov/">RoV</a><a href="/fil/party/" aria-current=page>Party para mamaya</a><a href="/fil/quick-match/">Quick match</a><a href="/?lang=fil#app">Kunin ang app</a><a href="/?lang=fil#privacy">Privacy</a><a href="/party/" hreflang="th" lang="th">ไทย</a><a href="/en/party/" hreflang="en" lang="en">English</a></nav><span>© GameZone · joingamezone.com · Hanap ng kalaro sa paborito mong game</span></footer>
+</div></body></html>

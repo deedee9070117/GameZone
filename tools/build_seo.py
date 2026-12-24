@@ -1,6 +1,8 @@
 # Builds the static, Google-readable landing pages (/valorant/, /rov/, ...) from the data below.
 # Run: python3 tools/build_seo.py   (writes <slug>/index.html, seo.css and sitemap.xml)
-import json, os, datetime, html
+import json, os, sys, datetime, html
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import seo_intl as I
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://joingamezone.com"
 SB_URL = "https://eqmwmzdpqhtsstnusqub.supabase.co"
@@ -172,7 +174,7 @@ PAGES = [
     ("ปลอดภัยแค่ไหน",
      "<p>ผู้เล่นอายุต่ำกว่า 18 ปีจะไม่ถูกจับคู่กับผู้ใหญ่ ชื่อและโปรไฟล์ของคุณถูกซ่อนไว้จนกว่าคุณจะเลือกโชว์เอง มีปุ่มรายงานในทุกแชท ห้ามให้รหัสผ่านหรือข้อมูลส่วนตัวกับใคร</p>")],
   faq=[("ต้องสมัครสมาชิกไหม","ไม่ต้อง เริ่มจับคู่ได้เลยในฐานะผู้เยี่ยมชม แต่ถ้าสมัครจะเข้าห้องเสียงและแอดเพื่อนได้"),
-       ("จับคู่ได้เกมอะไรบ้าง","Valorant, RoV และ Roblox")]),
+       ("จับคู่ได้เกมอะไรบ้าง","Valorant, CS2, RoV, MLBB, LoL, Dota 2, PUBG, Apex Legends และ Roblox")]),
  dict(slug="tournament", game=None, app="#tournament",
   title="ทัวร์นาเมนต์ Valorant ฟรี แข่งรายวันและซีซั่น ลงทะเบียนทีม | GameZone",
   desc="ลงแข่ง Valorant ฟรีบน GameZone มีทัวร์นาเมนต์แบ่งดิวิชันตามแรงค์ Gold, Platinum, Diamond และแข่ง BO3 รายวันทุกวันเวลา 18:00 พร้อมรางวัล",
@@ -223,27 +225,38 @@ LIVE_JS = """<script>
   const r=await fetch(url,{headers:{apikey:'%s'}}); const rows=await r.json();
   const open=(rows||[]).map(x=>({...x,n:(x.room_members||[]).filter(m=>!m.left_at).length})).filter(x=>x.n>0&&x.n<x.size).slice(0,6);
   const esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));
-  box.innerHTML = open.length ? '<div class=\"rooms\">'+open.map(x=>'<a class=\"room\" href=\"/#r-'+x.id+'\"><b>'+(x.stream_on?'🎥 ':'')+esc(x.title)+'</b><span>'+esc((x.game||'').toUpperCase())+' · '+esc(x.mode)+' · '+x.n+'/'+x.size+' คน</span></a>').join('')+'</div>'
-   : '<p>ตอนนี้ยังไม่มีห้องว่าง สร้างห้องแรกแล้วรอเพื่อนเข้ามา หรือตั้งประกาศหาตี้ล่วงหน้าไว้ก่อนก็ได้</p>';
- }catch(e){ box.innerHTML='<p>ดูห้องทั้งหมดได้ในเว็บ</p>'; } })();
+  box.innerHTML = open.length ? '<div class=\"rooms\">'+open.map(x=>'<a class=\"room\" href=\"/'+(box.dataset.q||'')+'#r-'+x.id+'\"><b>'+(x.stream_on?'🎥 ':'')+esc(x.title)+'</b><span>'+esc((x.game||'').toUpperCase())+' · '+esc(x.mode)+' · '+x.n+'/'+x.size+' '+box.dataset.ppl+'</span></a>').join('')+'</div>'
+   : '<p>'+box.dataset.none+'</p>';
+ }catch(e){ box.innerHTML='<p>'+box.dataset.err+'</p>'; } })();
 </script>""" % (SB_URL, SB_KEY)
 
+INTL = {l:I.pages(l) for l in ("en","fil")}
+BOTH = {p["slug"] for p in INTL["en"]}
+HL = {"th":"th","en":"en","fil":"tl"}  # hreflang wants the two-letter code for Filipino
+def path(lang, slug): return "/" + (lang+"/" if lang!="th" else "") + (slug+"/" if slug else "")
+def alternates(slug):
+    if slug not in BOTH: return ""
+    return "".join(f'<link rel="alternate" hreflang="{HL[l]}" href="{SITE}{path(l,slug)}">\n' for l in HL) + f'<link rel="alternate" hreflang="x-default" href="{SITE}{path("en",slug)}">\n'
+
 def page(p):
-    url = f"{SITE}/{p['slug']}/"
-    nav = "".join(f'<a href="/{s}/"{" aria-current=page" if s==p["slug"] else ""}>{html.escape(l)}</a>' for s,l in NAV)
-    faq_ld = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in p["faq"]]}
-    bc_ld = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GameZone","item":SITE+"/"},{"@type":"ListItem","position":2,"name":p["h1"],"item":url}]}
-    body = "".join(f"<h2>{html.escape(h)}</h2>{c}" for h,c in p["body"])
-    faq = "".join(f"<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q,a in p["faq"])
-    live = f'<section class="card"><h2 style="margin-top:0">ห้องที่เปิดอยู่ตอนนี้</h2><div id="live" data-game="{p["game"] or ""}"><p class="mono">กำลังโหลด…</p></div></section>{LIVE_JS}' if p["slug"] not in ("hire","tournament") else ""
+    L = p.get("lang","th"); u = I.UI[L]; e = html.escape; url = SITE + path(L,p["slug"]); q = "" if L=="th" else f"?lang={L}"
+    img = f"{SITE}/og/{L}-{p['slug'] or 'home'}.png"
+    nav = "".join(f'<a href="{path(L,s)}"{" aria-current=page" if s==p["slug"] else ""}>{e(l)}</a>' for s,l in (NAV if L=="th" else I.nav(L)))
+    langs = "".join(f'<a href="{path(l,p["slug"])}" hreflang="{HL[l]}" lang="{l}">{n}</a>' for l,n in (("th","ไทย"),("en","English"),("fil","Filipino")) if l!=L) if p["slug"] in BOTH else ""
+    faq_ld = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":x,"acceptedAnswer":{"@type":"Answer","text":a}} for x,a in p["faq"]]}
+    bc = [("GameZone",SITE+path(L,""))] + ([(p["h1"],url)] if p["slug"] else [])
+    bc_ld = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":x} for i,(n,x) in enumerate(bc)]}
+    body = "".join(f"<h2>{e(h)}</h2>{c}" for h,c in p["body"])
+    faq = "".join(f"<details><summary>{e(x)}</summary><p>{e(a)}</p></details>" for x,a in p["faq"])
+    live = f'<section class="card"><h2 style="margin-top:0">{u["live"]}</h2><div id="live" data-game="{p["game"] or ""}" data-q="{q}" data-ppl="{e(u["ppl"])}" data-none="{e(u["none"])}" data-err="{e(u["err"])}"><p class="mono">{u["load"]}</p></div></section>{LIVE_JS}' if p["slug"] not in ("hire","tournament") else ""
     return f"""<!DOCTYPE html>
-<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(p['title'])}</title>
-<meta name="description" content="{html.escape(p['desc'])}">
+<html lang="{L}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(p['title'])}</title>
+<meta name="description" content="{e(p['desc'])}">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="GameZone"><meta property="og:url" content="{url}">
-<meta property="og:title" content="{html.escape(p['title'])}"><meta property="og:description" content="{html.escape(p['desc'])}">
-<meta property="og:image" content="{SITE}/og.png"><meta name="twitter:card" content="summary_large_image">
+{alternates(p['slug'])}<meta property="og:type" content="website"><meta property="og:site_name" content="GameZone"><meta property="og:url" content="{url}">
+<meta property="og:title" content="{e(p['title'])}"><meta property="og:description" content="{e(p['desc'])}">
+<meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-180.png"><meta name="theme-color" content="#3B2F2F">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
@@ -251,25 +264,29 @@ def page(p):
 <script type="application/ld+json">{json.dumps(faq_ld,ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(bc_ld,ensure_ascii=False)}</script>
 </head><body><div class="w">
-<header><a class="logo" href="/">GameZone</a><nav aria-label="หน้าหลัก">{nav}</nav></header>
-<main><section class="hero"><span class="eb">GameZone · หาเพื่อนเล่นเกม</span><h1>{html.escape(p['h1'])}</h1><p class="lead">{html.escape(p['lead'])}</p>
-<div class="ctas"><a class="btn" href="/{p['app']}">{html.escape(p['cta'])}</a><a class="btn ghost" href="/#parties">ตั้งประกาศหาตี้</a></div></section>
+<header><a class="logo" href="{path(L,"") if L!="th" else "/"}">GameZone</a><nav aria-label="{u["main"]}">{nav}</nav></header>
+<main><section class="hero"><span class="eb">GameZone · {u["eb"]}</span><h1>{e(p['h1'])}</h1><p class="lead">{e(p['lead'])}</p>
+<div class="ctas"><a class="btn" href="/{q}{p['app']}">{e(p['cta'])}</a><a class="btn ghost" href="/{q}#parties">{u["post"]}</a></div></section>
 {live}
 {body}
-<h2>คำถามที่พบบ่อย</h2>{faq}
-<div class="ctas" style="margin-top:30px"><a class="btn" href="/{p['app']}">{html.escape(p['cta'])}</a></div></main>
-<footer><nav>{nav}<a href="/#app">ดาวน์โหลดแอป</a><a href="/#privacy">นโยบายความเป็นส่วนตัว</a></nav><span>© GameZone · joingamezone.com · เว็บหาเพื่อนเล่นเกมสำหรับคนไทย</span></footer>
+<h2>{u["faq"]}</h2>{faq}
+<div class="ctas" style="margin-top:30px"><a class="btn" href="/{q}{p['app']}">{e(p['cta'])}</a></div></main>
+<footer><nav>{nav}<a href="/{q}#app">{u["app"]}</a><a href="/{q}#privacy">{u["priv"]}</a>{langs}</nav><span>© GameZone · joingamezone.com · {u["foot"]}</span></footer>
 </div></body></html>
 """
 
 def main():
     open(os.path.join(ROOT,"seo.css"),"w").write(CSS)
-    for p in PAGES:
-        d = os.path.join(ROOT,p["slug"]); os.makedirs(d,exist_ok=True)
+    allp = PAGES + INTL["en"] + INTL["fil"]
+    for p in allp:
+        d = os.path.join(ROOT, path(p.get("lang","th"),p["slug"]).strip("/")); os.makedirs(d,exist_ok=True)
         open(os.path.join(d,"index.html"),"w").write(page(p))
-    urls = [("",  "1.0","weekly")] + [(p["slug"]+"/","0.8","weekly") for p in PAGES] + [("streamer/","0.6","monthly")]
-    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
-        f"  <url><loc>{SITE}/{u}</loc><lastmod>{TODAY}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>\n" for u,pr,c in urls) + "</urlset>\n"
+    # titles for tools/build_og.py, which draws the share pictures
+    json.dump([["th-home","หาเพื่อนเล่นเกม","จับคู่ตามแรงค์ ตำแหน่ง และนิสัย มีห้องเสียงในตัว","th"]] + [[f"{p.get('lang','th')}-{p['slug'] or 'home'}",p["h1"],p["lead"],p.get("lang","th")] for p in allp], open("/tmp/og.json","w"), ensure_ascii=False)
+    urls = [("/","1.0","weekly","")] + [(path(p.get("lang","th"),p["slug"]),"0.8","weekly",p["slug"]) for p in allp] + [("/streamer/","0.6","monthly",None)]
+    alt = lambda s: "" if s not in BOTH else "".join(f'<xhtml:link rel="alternate" hreflang="{HL[l]}" href="{SITE}{path(l,s)}"/>' for l in HL) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{path("en",s)}"/>'
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "".join(
+        f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority>{alt(s)}</url>\n" for u,pr,c,s in urls) + "</urlset>\n"
     open(os.path.join(ROOT,"sitemap.xml"),"w").write(sm)
-    print("built", len(PAGES), "pages")
+    print("built", len(allp), "pages")
 main()
